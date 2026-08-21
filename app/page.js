@@ -4,104 +4,258 @@ import { useEffect, useMemo, useState } from "react";
 
 const projects = [
   {
-    id: "weatherapp",
+    id: "epic",
     index: "01",
-    title: "WeatherApp",
-    category: "Full stack",
-    short: "Clima em tempo real, sem distrações.",
-    description:
-      "Aplicação web responsiva que consulta dados meteorológicos em tempo real e organiza a experiência em uma interface simples, rápida e acessível.",
-    challenge:
-      "Unir autenticação, persistência e uma API externa sem tornar o fluxo confuso para o usuário.",
-    solution:
-      "Interface em HTML, CSS e JavaScript com Bootstrap, autenticação e dados no Firebase e integração com API de clima. O projeto também evoluiu em sprints com testes, documentação de endpoints e restrição de acesso.",
-    stack: ["JavaScript", "Firebase", "Weather API", "Bootstrap"],
-    tone: "sky",
-    status: "Projeto acadêmico",
+    title: "Epic Imp",
+    url: "https://www.epicimp.com/",
+    tone: "epic",
+    stack: ["React", "Responsive UI", "i18n", "Web"],
+    content: {
+      pt: {
+        category: "Site institucional",
+        status: "Projeto publicado",
+        short: "Serviços profissionais apresentados com clareza e impacto.",
+        description:
+          "Site institucional criado para apresentar os serviços da Epic Imp e transformar o interesse dos visitantes em pedidos de orçamento.",
+        challenge:
+          "Organizar a variedade de serviços em uma experiência direta, responsiva e fácil de navegar.",
+        solution:
+          "Interface moderna em React, com conteúdo em português e inglês, hierarquia visual objetiva e caminhos claros para contato.",
+        visualKicker: "Soluções profissionais",
+        visualMessage: "Sua ideia ganha forma.",
+      },
+      en: {
+        category: "Business website",
+        status: "Live project",
+        short: "Professional services presented with clarity and impact.",
+        description:
+          "A business website built to showcase Epic Imp's services and turn visitor interest into quote requests.",
+        challenge:
+          "Organize a broad range of services into a direct, responsive experience that is easy to navigate.",
+        solution:
+          "A modern React interface with Portuguese and English content, clear visual hierarchy, and direct contact paths.",
+        visualKicker: "Professional solutions",
+        visualMessage: "Your idea takes shape.",
+      },
+    },
   },
   {
-    id: "reservas",
+    id: "daniela",
     index: "02",
-    title: "Sistema de Reservas",
-    category: "Aplicação web",
-    short: "Organização de mesas com uma jornada direta.",
-    description:
-      "Sistema voltado à reserva de mesas em restaurante, pensado para transformar disponibilidade e escolha de horários em um fluxo claro.",
-    challenge:
-      "Representar as regras de disponibilidade e reserva com uma experiência fácil de entender.",
-    solution:
-      "Estrutura desenvolvida com Python e TypeScript, separando a lógica do sistema da camada de interação.",
-    stack: ["Python", "TypeScript", "Web"],
-    tone: "amber",
-    status: "Projeto de estudo",
-  },
-  {
-    id: "psicologa",
-    index: "03",
-    title: "Landing Page Profissional",
-    category: "Front-end",
-    short: "Presença digital acolhedora e objetiva.",
-    description:
-      "Landing page para uma profissional de psicologia, criada para apresentar serviços com clareza, confiança e boa leitura em diferentes telas.",
-    challenge:
-      "Equilibrar uma identidade acolhedora com uma estrutura profissional e uma chamada para ação evidente.",
-    solution:
-      "Página responsiva em TypeScript, com hierarquia visual, seções enxutas e foco na jornada de quem busca atendimento.",
-    stack: ["TypeScript", "Responsive UI", "UX"],
-    tone: "rose",
-    status: "Projeto web",
-  },
-  {
-    id: "blogpro",
-    index: "04",
-    title: "BlogPro em Containers",
-    category: "DevOps",
-    short: "Aplicação em camadas, pronta para rodar em conjunto.",
-    description:
-      "Aplicação de blog com serviços de front-end, back-end e banco organizados em um ambiente reproduzível.",
-    challenge:
-      "Fazer diferentes partes da aplicação subirem e se comunicarem de forma consistente.",
-    solution:
-      "Orquestração local com Docker Compose e PostgreSQL, aproximando o projeto de uma rotina real de entrega e infraestrutura.",
-    stack: ["Docker Compose", "PostgreSQL", "Front-end", "Back-end"],
-    tone: "violet",
-    status: "Laboratório DevOps",
-  },
-  {
-    id: "imoveis",
-    index: "05",
-    title: "Portal de Apartamentos",
-    category: "Front-end",
-    short: "Vitrine digital para descoberta de imóveis.",
-    description:
-      "Site de apresentação de apartamentos, estruturado para facilitar a exploração de opções e destacar informações relevantes.",
-    challenge:
-      "Exibir diferentes imóveis sem perder legibilidade, ritmo visual e facilidade de navegação.",
-    solution:
-      "Experiência web responsiva baseada em cards, hierarquia de conteúdo e navegação direta.",
-    stack: ["HTML", "CSS", "JavaScript", "Responsive UI"],
-    tone: "mint",
-    status: "Projeto web",
-  },
-  {
-    id: "qaoa",
-    index: "06",
-    title: "QAOA para Max-Cut",
-    category: "Pesquisa aplicada",
-    short: "Computação quântica aplicada à otimização.",
-    description:
-      "Exploração prática do algoritmo QAOA para o problema Max-Cut, conectando fundamentos de otimização a circuitos quânticos.",
-    challenge:
-      "Traduzir um problema combinatório em uma formulação adequada para experimentação com computação quântica.",
-    solution:
-      "Implementação e testes em Python com Qiskit, usando o projeto como espaço de aprendizado técnico e análise de resultados.",
-    stack: ["Python", "Qiskit", "QAOA", "Otimização"],
-    tone: "indigo",
-    status: "Estudo técnico",
+    title: "Daniela Leal Psicóloga",
+    url: "https://daniela-leal-psicologa.vercel.app/",
+    tone: "daniela",
+    stack: ["React", "Tailwind CSS", "Responsive UI", "UX"],
+    content: {
+      pt: {
+        category: "Landing page",
+        status: "Projeto publicado",
+        short: "Uma presença digital acolhedora para cuidados em saúde mental.",
+        description:
+          "Landing page profissional para apresentar a atuação de Daniela Leal em Terapia Cognitivo-Comportamental e seus atendimentos presenciais e online.",
+        challenge:
+          "Equilibrar acolhimento, confiança e objetividade em uma jornada sensível para quem busca atendimento psicológico.",
+        solution:
+          "Experiência responsiva em React, com leitura confortável, seções bem definidas e uma chamada para agendamento fácil de encontrar.",
+        visualKicker: "Escuta · Cuidado · Presença",
+        visualMessage: "Um espaço para você.",
+      },
+      en: {
+        category: "Landing page",
+        status: "Live project",
+        short: "A welcoming digital presence for mental health care.",
+        description:
+          "A professional landing page presenting Daniela Leal's work in Cognitive Behavioral Therapy and her in-person and online sessions.",
+        challenge:
+          "Balance warmth, trust, and clarity throughout a sensitive journey for people seeking psychological support.",
+        solution:
+          "A responsive React experience with comfortable reading, well-defined sections, and an easy-to-find booking call to action.",
+        visualKicker: "Listening · Care · Presence",
+        visualMessage: "A space for you.",
+      },
+    },
   },
 ];
 
-const filters = ["Todos", "Full stack", "Front-end", "DevOps", "Pesquisa aplicada"];
+const contactLinks = [
+  {
+    id: "github",
+    href: "https://github.com/GuilhermeLeal",
+    detail: "github.com/GuilhermeLeal",
+    external: true,
+  },
+  {
+    id: "linkedin",
+    href: "https://www.linkedin.com/in/guilherme-gordilho/",
+    detail: "linkedin.com/in/guilherme-gordilho",
+    external: true,
+  },
+  {
+    id: "whatsapp",
+    href: "https://wa.me/5581995911954",
+    detail: "+55 81 99591-1954",
+    external: true,
+  },
+  {
+    id: "email",
+    href: "mailto:guilhermegordilho@gmail.com",
+    detail: "guilhermegordilho@gmail.com",
+    external: false,
+  },
+];
+
+const translations = {
+  pt: {
+    documentTitle: "Guilherme Gordilho — Portfólio",
+    nav: {
+      homeLabel: "Início",
+      projects: "Projetos",
+      profile: "Perfil",
+      contact: "Contato",
+      navigationLabel: "Navegação principal",
+      languageLabel: "Selecionar idioma",
+      themeLabel: "Alternar tema",
+    },
+    hero: {
+      eyebrow: "Ciência da Computação · DevOps em formação",
+      greeting: "Olá, sou Guilherme.",
+      developer: "Desenvolvedor",
+      roles: ["Full Stack", "de Software", "Front-end"],
+      accessibleTitle: "Olá, sou Guilherme. Desenvolvedor Full Stack, de Software e Front-end.",
+      description:
+        "Formado em Ciência da Computação e pós-graduando em DevOps, desenvolvo interfaces responsivas, integrações e projetos que unem experiência do usuário e uma base técnica bem estruturada.",
+      cta: "Explorar projetos",
+      summaryLabel: "Resumo profissional",
+      projectsStat: "projetos em destaque",
+      liveStat: "sites publicados",
+      status: "Aberto a oportunidades",
+      scroll: "Role para explorar",
+    },
+    projects: {
+      number: "01 / PROJETOS",
+      title: "Trabalhos selecionados",
+      intro: "Projetos reais que mostram como penso, construo e transformo necessidades em experiências digitais.",
+      details: "Ver detalhes",
+      visit: "Visitar site",
+      visitFull: "Abrir projeto",
+      detailsLabel: "Ver detalhes de",
+      challenge: "DESAFIO",
+      solution: "SOLUÇÃO",
+      close: "Fechar detalhes",
+    },
+    profile: {
+      number: "02 / PERFIL",
+      title: "Aprender, construir e melhorar — nessa ordem, sempre em movimento.",
+      firstParagraph:
+        "Graduado em Ciência da Computação e atualmente cursando pós-graduação em DevOps na CESAR School. Minha trajetória passa por desenvolvimento web, análise de dados e estudos de infraestrutura, sempre com atenção a soluções compreensíveis e bem organizadas.",
+      secondParagraph:
+        "Busco oportunidades para aplicar essa base em equipe, aprofundar competências e contribuir com produtos que resolvam problemas reais.",
+      skillsLabel: "Competências",
+      nextStep: "PRÓXIMO PASSO",
+      invitation: "Vamos construir algo que faça sentido.",
+      availability:
+        "Disponível para oportunidades em desenvolvimento de software, DevOps, dados e suporte técnico.",
+      revisit: "Revisitar projetos",
+    },
+    contact: {
+      number: "03 / CONTATO",
+      title: "Vamos conversar?",
+      description:
+        "Estou aberto a oportunidades em Desenvolvimento Full Stack e Desenvolvimento de Software, além de novos projetos e colaborações. Entre em contato por um dos canais abaixo.",
+      channels: {
+        github: "GitHub",
+        linkedin: "LinkedIn",
+        whatsapp: "WhatsApp",
+        email: "E-mail",
+      },
+      labels: {
+        github: "Abrir o perfil de Guilherme no GitHub em uma nova aba",
+        linkedin: "Abrir o perfil de Guilherme no LinkedIn em uma nova aba",
+        whatsapp: "Iniciar uma conversa com Guilherme no WhatsApp em uma nova aba",
+        email: "Enviar um e-mail para Guilherme",
+      },
+    },
+    footer: {
+      location: "Recife, PE · Brasil",
+      backToTop: "Voltar ao topo ↑",
+    },
+  },
+  en: {
+    documentTitle: "Guilherme Gordilho — Portfolio",
+    nav: {
+      homeLabel: "Home",
+      projects: "Projects",
+      profile: "Profile",
+      contact: "Contact",
+      navigationLabel: "Main navigation",
+      languageLabel: "Select language",
+      themeLabel: "Toggle theme",
+    },
+    hero: {
+      eyebrow: "Computer Science · DevOps postgraduate student",
+      greeting: "Hello, I'm Guilherme.",
+      developer: "Developer",
+      roles: ["Full Stack", "Software", "Front-end"],
+      accessibleTitle: "Hello, I'm Guilherme. Full Stack, software, and front-end developer.",
+      description:
+        "I hold a degree in Computer Science and am pursuing a postgraduate degree in DevOps. I build responsive interfaces, integrations, and projects that combine user experience with a well-structured technical foundation.",
+      cta: "Explore projects",
+      summaryLabel: "Professional summary",
+      projectsStat: "featured projects",
+      liveStat: "live websites",
+      status: "Open to opportunities",
+      scroll: "Scroll to explore",
+    },
+    projects: {
+      number: "01 / PROJECTS",
+      title: "Selected work",
+      intro: "Real projects that show how I think, build, and turn needs into digital experiences.",
+      details: "View details",
+      visit: "Visit website",
+      visitFull: "Open project",
+      detailsLabel: "View details for",
+      challenge: "CHALLENGE",
+      solution: "SOLUTION",
+      close: "Close details",
+    },
+    profile: {
+      number: "02 / PROFILE",
+      title: "Learn, build, and improve — in that order, always moving forward.",
+      firstParagraph:
+        "I hold a degree in Computer Science and am currently pursuing a postgraduate degree in DevOps at CESAR School. My path spans web development, data analysis, and infrastructure studies, always focused on clear and well-organized solutions.",
+      secondParagraph:
+        "I'm looking for opportunities to apply this foundation within a team, deepen my skills, and contribute to products that solve real problems.",
+      skillsLabel: "Skills",
+      nextStep: "NEXT STEP",
+      invitation: "Let's build something meaningful.",
+      availability:
+        "Available for opportunities in software development, DevOps, data, and technical support.",
+      revisit: "Revisit projects",
+    },
+    contact: {
+      number: "03 / CONTACT",
+      title: "Let's talk?",
+      description:
+        "I'm open to opportunities in Full Stack and Software Development, as well as new projects and collaborations. Reach out through one of the channels below.",
+      channels: {
+        github: "GitHub",
+        linkedin: "LinkedIn",
+        whatsapp: "WhatsApp",
+        email: "Email",
+      },
+      labels: {
+        github: "Open Guilherme's GitHub profile in a new tab",
+        linkedin: "Open Guilherme's LinkedIn profile in a new tab",
+        whatsapp: "Start a WhatsApp conversation with Guilherme in a new tab",
+        email: "Send Guilherme an email",
+      },
+    },
+    footer: {
+      location: "Recife, PE · Brazil",
+      backToTop: "Back to top ↑",
+    },
+  },
+};
 
 function ArrowIcon() {
   return (
@@ -119,6 +273,42 @@ function CloseIcon() {
   );
 }
 
+function ContactIcon({ type }) {
+  if (type === "github") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.28-.36 6.72-1.61 6.72-7.25A5.65 5.65 0 0 0 19.22 3.3 5.2 5.2 0 0 0 19.13.1S17.95-.26 15 1.58a13.38 13.38 0 0 0-6 0C6.05-.26 4.87.1 4.87.1a5.2 5.2 0 0 0-.09 3.2 5.65 5.65 0 0 0-1.5 3.95c0 5.63 3.44 6.88 6.72 7.25A4.8 4.8 0 0 0 9 18v4" />
+        <path d="M9 18c-4.5 2-5-2-7-2" />
+      </svg>
+    );
+  }
+
+  if (type === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M7.5 10v7M7.5 7.2v.1M11 17v-7m0 3a3.5 3.5 0 0 1 7 0v4" />
+      </svg>
+    );
+  }
+
+  if (type === "whatsapp") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.45L3 20.5l1.42-4.75A8.5 8.5 0 1 1 20.5 11.6Z" />
+        <path d="M8.3 7.9c.25-.52.5-.53.75-.53h.63c.2 0 .43.07.56.4l.77 1.87c.1.25.05.45-.08.66l-.57.75c-.16.2-.13.4 0 .6.72 1.12 1.7 2 2.86 2.62.25.14.45.12.62-.08l.9-1.05c.2-.23.42-.27.68-.16l1.83.86c.28.13.47.2.54.32.07.13.07.74-.17 1.43-.24.68-1.4 1.3-1.93 1.38-.5.08-1.14.12-1.84-.1-.43-.13-.98-.32-1.68-.62a10.2 10.2 0 0 1-4.22-3.74c-.13-.2-1.03-1.38-1.03-2.63 0-1.25.65-1.87.88-2.13Z" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
 function ThemeIcon({ dark }) {
   return dark ? (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -132,50 +322,151 @@ function ThemeIcon({ dark }) {
   );
 }
 
+function FlagIcon({ country }) {
+  if (country === "br") {
+    return (
+      <svg className="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" rx="2" fill="#229E45" stroke="none" />
+        <path d="M12 2.2 21 8l-9 5.8L3 8 12 2.2Z" fill="#F8E23B" stroke="none" />
+        <circle cx="12" cy="8" r="3.25" fill="#234A91" stroke="none" />
+        <path d="M9.25 7.4c1.9-.55 3.8-.2 5.55.65" stroke="#fff" strokeWidth=".65" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg className="flag-icon" viewBox="0 0 24 16" aria-hidden="true">
+      <rect width="24" height="16" rx="2" fill="#fff" stroke="none" />
+      <path d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z" fill="#D64343" stroke="none" />
+      <path d="M0 0h10.5v8.7H0Z" fill="#294A8A" stroke="none" />
+      <path d="m2 2 .3.65.7.08-.5.5.13.7L2 3.6l-.63.33.13-.7-.5-.5.7-.08L2 2Zm3.25 0 .3.65.7.08-.5.5.13.7-.63-.33-.63.33.13-.7-.5-.5.7-.08.3-.65ZM8.5 2l.3.65.7.08-.5.5.13.7-.63-.33-.63.33.13-.7-.5-.5.7-.08L8.5 2ZM3.6 5.4l.3.65.7.08-.5.5.13.7L3.6 7l-.63.33.13-.7-.5-.5.7-.08.3-.65Zm3.25 0 .3.65.7.08-.5.5.13.7L6.85 7l-.63.33.13-.7-.5-.5.7-.08.3-.65Z" fill="#fff" stroke="none" />
+    </svg>
+  );
+}
+
+function TypewriterTitle({ greeting, developer, roles, accessibleTitle }) {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [visibleCharacters, setVisibleCharacters] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
+
+    updatePreference();
+    if (mediaQuery.addEventListener) mediaQuery.addEventListener("change", updatePreference);
+    else mediaQuery.addListener(updatePreference);
+
+    return () => {
+      if (mediaQuery.removeEventListener) mediaQuery.removeEventListener("change", updatePreference);
+      else mediaQuery.removeListener(updatePreference);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setRoleIndex(0);
+      setVisibleCharacters(roles[0].length);
+      setDeleting(false);
+      return undefined;
+    }
+
+    const currentRole = roles[roleIndex];
+    let delay = deleting ? 45 : 85;
+
+    if (!deleting && visibleCharacters === currentRole.length) delay = 1500;
+    if (deleting && visibleCharacters === 0) delay = 220;
+
+    const timer = window.setTimeout(() => {
+      if (!deleting && visibleCharacters < currentRole.length) {
+        setVisibleCharacters((value) => value + 1);
+        return;
+      }
+
+      if (!deleting) {
+        setDeleting(true);
+        return;
+      }
+
+      if (visibleCharacters > 0) {
+        setVisibleCharacters((value) => value - 1);
+        return;
+      }
+
+      setDeleting(false);
+      setRoleIndex((value) => (value + 1) % roles.length);
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [deleting, reducedMotion, roleIndex, roles, visibleCharacters]);
+
+  const currentRole = reducedMotion ? roles[0] : roles[roleIndex];
+  const visibleRole = currentRole.slice(0, visibleCharacters);
+
+  return (
+    <h1 className="hero-title">
+      <span className="sr-only">{accessibleTitle}</span>
+      <span className="hero-title-visual" aria-hidden="true">
+        <span className="hero-title-greeting">{greeting}</span>
+        <span className="hero-title-role">
+          <span>{developer}</span>{" "}
+          <span className="typing-slot">
+            <span className="typing-text">{visibleRole}</span>
+            <span className="typing-cursor" />
+          </span>
+        </span>
+      </span>
+    </h1>
+  );
+}
+
+function LanguageSwitcher({ language, label, onChange }) {
+  return (
+    <div className="language-switcher" role="group" aria-label={label}>
+      <button
+        type="button"
+        className={language === "pt" ? "active" : ""}
+        onClick={() => onChange("pt")}
+        aria-label="Português"
+        aria-pressed={language === "pt"}
+        title="Português"
+      >
+        <FlagIcon country="br" />
+        <span>PT</span>
+      </button>
+      <button
+        type="button"
+        className={language === "en" ? "active" : ""}
+        onClick={() => onChange("en")}
+        aria-label="English"
+        aria-pressed={language === "en"}
+        title="English"
+      >
+        <FlagIcon country="us" />
+        <span>EN</span>
+      </button>
+    </div>
+  );
+}
+
 function ProjectVisual({ project, large = false }) {
   return (
     <div className={`project-visual ${project.tone} ${large ? "large" : ""}`}>
       <div className="visual-grid" />
-      {project.id === "weatherapp" && (
-        <div className="weather-widget">
-          <span>Recife</span>
-          <strong>28°</strong>
-          <small>Parcialmente nublado</small>
-          <div className="weather-line"><i /><i /><i /><i /><i /></div>
+      {project.id === "epic" && (
+        <div className="epic-widget">
+          <span>{project.visualKicker}</span>
+          <strong>EPIC</strong>
+          <div className="print-strip" aria-hidden="true"><i /><i /><i /><i /></div>
+          <small>{project.visualMessage}</small>
         </div>
       )}
-      {project.id === "reservas" && (
-        <div className="booking-widget">
-          <span>Disponibilidade</span>
-          <div className="seats"><i /><i /><i className="on" /><i /><i className="on" /><i /></div>
-          <strong>19:30</strong>
-        </div>
-      )}
-      {project.id === "psicologa" && (
+      {project.id === "daniela" && (
         <div className="calm-widget">
-          <span>Escuta. Cuidado. Presença.</span>
+          <span>{project.visualKicker}</span>
           <div className="calm-orbit"><i /></div>
-          <strong>Um espaço para você.</strong>
-        </div>
-      )}
-      {project.id === "blogpro" && (
-        <div className="docker-widget">
-          <span>compose up</span>
-          <div><i>WEB</i><b>→</b><i>API</i><b>→</b><i>DB</i></div>
-          <small>3 serviços conectados</small>
-        </div>
-      )}
-      {project.id === "imoveis" && (
-        <div className="building-widget">
-          <i /><i /><i /><i /><i /><i /><i /><i /><i />
-          <strong>Encontre seu próximo espaço.</strong>
-        </div>
-      )}
-      {project.id === "qaoa" && (
-        <div className="quantum-widget">
-          <div className="nodes"><i /><i /><i /><i /><i /></div>
-          <span>Max-Cut</span>
-          <strong>QAOA</strong>
+          <strong>{project.visualMessage}</strong>
         </div>
       )}
       <span className="visual-index">{project.index}</span>
@@ -184,16 +475,34 @@ function ProjectVisual({ project, large = false }) {
 }
 
 export default function Home() {
-  const [filter, setFilter] = useState("Todos");
-  const [selected, setSelected] = useState(null);
+  const [language, setLanguage] = useState("pt");
+  const [selectedId, setSelectedId] = useState(null);
   const [dark, setDark] = useState(true);
+  const t = translations[language];
+
+  const localizedProjects = useMemo(
+    () => projects.map((project) => ({ ...project, ...project.content[language] })),
+    [language],
+  );
+  const selected = localizedProjects.find((project) => project.id === selectedId) ?? null;
+
+  useEffect(() => {
+    const savedLanguage = window.localStorage.getItem("portfolio-language");
+    if (savedLanguage === "pt" || savedLanguage === "en") setLanguage(savedLanguage);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
 
   useEffect(() => {
-    const onKey = (event) => event.key === "Escape" && setSelected(null);
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+    document.title = t.documentTitle;
+    window.localStorage.setItem("portfolio-language", language);
+  }, [language, t.documentTitle]);
+
+  useEffect(() => {
+    const onKey = (event) => event.key === "Escape" && setSelectedId(null);
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = selected ? "hidden" : "";
     return () => {
@@ -202,22 +511,24 @@ export default function Home() {
     };
   }, [selected]);
 
-  const visibleProjects = useMemo(() => {
-    if (filter === "Todos") return projects;
-    if (filter === "Full stack") return projects.filter((p) => p.category === "Full stack" || p.category === "Aplicação web");
-    return projects.filter((p) => p.category === filter);
-  }, [filter]);
-
   return (
     <main>
       <header className="nav shell">
-        <a className="brand" href="#inicio" aria-label="Início">
+        <a className="brand" href="#inicio" aria-label={t.nav.homeLabel}>
           GG<span>.</span>
         </a>
-        <nav aria-label="Navegação principal">
-          <a href="#projetos">Projetos</a>
-          <a href="#perfil">Perfil</a>
-          <button className="theme-button" onClick={() => setDark((value) => !value)} aria-label="Alternar tema">
+        <nav aria-label={t.nav.navigationLabel}>
+          <a className="nav-link" href="#projetos">{t.nav.projects}</a>
+          <a className="nav-link" href="#perfil">{t.nav.profile}</a>
+          <a className="nav-link" href="#contato">{t.nav.contact}</a>
+          <LanguageSwitcher language={language} label={t.nav.languageLabel} onChange={setLanguage} />
+          <button
+            className="theme-button"
+            type="button"
+            onClick={() => setDark((value) => !value)}
+            aria-label={t.nav.themeLabel}
+            title={t.nav.themeLabel}
+          >
             <ThemeIcon dark={dark} />
           </button>
         </nav>
@@ -225,54 +536,53 @@ export default function Home() {
 
       <section className="hero shell" id="inicio">
         <div className="hero-copy">
-          <div className="eyebrow"><i /> Ciência da Computação · DevOps em formação</div>
-          <h1>Software útil começa com <em>clareza.</em></h1>
-          <p>
-            Sou Guilherme Gordilho, desenvolvedor e pós-graduando em DevOps. Transformo ideias em interfaces responsivas, integrações e projetos que unem experiência do usuário e base técnica.
-          </p>
+          <div className="eyebrow"><i /> {t.hero.eyebrow}</div>
+          <TypewriterTitle key={language} {...t.hero} />
+          <p>{t.hero.description}</p>
           <a className="primary-button" href="#projetos">
-            Explorar projetos <ArrowIcon />
+            {t.hero.cta} <ArrowIcon />
           </a>
         </div>
-        <div className="hero-side" aria-label="Resumo profissional">
+        <div className="hero-side" aria-label={t.hero.summaryLabel}>
           <div className="hero-monogram">G</div>
           <div className="hero-stats">
-            <div><strong>06</strong><span>projetos em destaque</span></div>
-            <div><strong>04</strong><span>frentes técnicas</span></div>
+            <div><strong>02</strong><span>{t.hero.projectsStat}</span></div>
+            <div><strong>02</strong><span>{t.hero.liveStat}</span></div>
           </div>
-          <div className="status-pill"><i /> Aberto a oportunidades</div>
+          <div className="status-pill"><i /> {t.hero.status}</div>
         </div>
-        <div className="scroll-note"><span>Role para explorar</span><i /></div>
+        <div className="scroll-note"><span>{t.hero.scroll}</span><i /></div>
       </section>
 
       <section className="projects-section shell" id="projetos">
         <div className="section-heading">
           <div>
-            <span className="section-number">01 / PROJETOS</span>
-            <h2>Trabalhos selecionados</h2>
+            <span className="section-number">{t.projects.number}</span>
+            <h2>{t.projects.title}</h2>
           </div>
-          <p>Projetos acadêmicos e práticos que mostram como penso, construo e aprendo.</p>
-        </div>
-
-        <div className="filters" role="group" aria-label="Filtrar projetos">
-          {filters.map((item) => (
-            <button key={item} className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>
-              {item}
-            </button>
-          ))}
+          <p>{t.projects.intro}</p>
         </div>
 
         <div className="projects-grid">
-          {visibleProjects.map((project) => (
+          {localizedProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <ProjectVisual project={project} />
               <div className="project-info">
                 <div className="project-meta"><span>{project.category}</span><small>{project.status}</small></div>
                 <h3>{project.title}</h3>
                 <p>{project.short}</p>
-                <button onClick={() => setSelected(project)} aria-label={`Ver detalhes de ${project.title}`}>
-                  Ver detalhes <ArrowIcon />
-                </button>
+                <div className="project-actions">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(project.id)}
+                    aria-label={`${t.projects.detailsLabel} ${project.title}`}
+                  >
+                    {t.projects.details} <ArrowIcon />
+                  </button>
+                  <a href={project.url} target="_blank" rel="noreferrer">
+                    {t.projects.visit} <ArrowIcon />
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -282,38 +592,88 @@ export default function Home() {
       <section className="profile-section" id="perfil">
         <div className="shell profile-grid">
           <div>
-            <span className="section-number">02 / PERFIL</span>
-            <h2>Aprender, construir e melhorar — nessa ordem, sempre em movimento.</h2>
+            <span className="section-number">{t.profile.number}</span>
+            <h2>{t.profile.title}</h2>
           </div>
           <div className="profile-copy">
-            <p>
-              Graduado em Ciência da Computação e atualmente cursando pós-graduação em DevOps na CESAR School. Minha trajetória passa por desenvolvimento web, análise de dados e estudos de infraestrutura, sempre com atenção a soluções compreensíveis e bem organizadas.
-            </p>
-            <p>
-              Busco oportunidades para aplicar essa base em equipe, aprofundar competências e contribuir com produtos que resolvam problemas reais.
-            </p>
-            <div className="skill-cloud" aria-label="Competências">
-              {["JavaScript", "TypeScript", "Python", "SQL", "Git & GitHub", "Docker", "AWS", "Firebase", "Java", "Angular"].map((skill) => <span key={skill}>{skill}</span>)}
+            <p>{t.profile.firstParagraph}</p>
+            <p>{t.profile.secondParagraph}</p>
+            <div className="skill-cloud" aria-label={t.profile.skillsLabel}>
+              {[
+                "JavaScript",
+                "TypeScript",
+                "Python",
+                "SQL",
+                "Git & GitHub",
+                "Docker",
+                "AWS",
+                "Firebase",
+                "Java",
+                "Angular",
+              ].map((skill) => <span key={skill}>{skill}</span>)}
             </div>
           </div>
           <div className="availability-card">
-            <span>PRÓXIMO PASSO</span>
-            <strong>Vamos construir algo que faça sentido.</strong>
-            <p>Disponível para oportunidades em desenvolvimento de software, DevOps, dados e suporte técnico.</p>
-            <a href="#projetos">Revisitar projetos <ArrowIcon /></a>
+            <span>{t.profile.nextStep}</span>
+            <strong>{t.profile.invitation}</strong>
+            <p>{t.profile.availability}</p>
+            <a href="#projetos">{t.profile.revisit} <ArrowIcon /></a>
           </div>
         </div>
-        <footer className="shell">
-          <span>© {new Date().getFullYear()} Guilherme Gordilho</span>
-          <span>Recife, PE · Brasil</span>
-          <a href="#inicio">Voltar ao topo ↑</a>
-        </footer>
       </section>
 
+      <section className="contact-section" id="contato" aria-labelledby="contact-title">
+        <div className="contact-inner shell">
+          <div className="contact-heading">
+            <div>
+              <span className="section-number">{t.contact.number}</span>
+              <h2 id="contact-title">{t.contact.title}</h2>
+            </div>
+            <p>{t.contact.description}</p>
+          </div>
+          <div className="contact-grid">
+            {contactLinks.map((contact) => (
+              <a
+                className="contact-link"
+                href={contact.href}
+                key={contact.id}
+                target={contact.external ? "_blank" : undefined}
+                rel={contact.external ? "noopener noreferrer" : undefined}
+                aria-label={t.contact.labels[contact.id]}
+              >
+                <span className="contact-icon"><ContactIcon type={contact.id} /></span>
+                <span className="contact-link-copy">
+                  <strong>{t.contact.channels[contact.id]}</strong>
+                  <small>{contact.detail}</small>
+                </span>
+                <span className="contact-arrow" aria-hidden="true"><ArrowIcon /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="shell">
+          <span>© {new Date().getFullYear()} Guilherme Gordilho</span>
+          <span>{t.footer.location}</span>
+          <a href="#inicio">{t.footer.backToTop}</a>
+        </div>
+      </footer>
+
       {selected && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => event.target === event.currentTarget && setSelectedId(null)}
+        >
           <article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button className="modal-close" onClick={() => setSelected(null)} aria-label="Fechar detalhes">
+            <button
+              className="modal-close"
+              type="button"
+              onClick={() => setSelectedId(null)}
+              aria-label={t.projects.close}
+            >
               <CloseIcon />
             </button>
             <ProjectVisual project={selected} large />
@@ -322,10 +682,15 @@ export default function Home() {
               <h2 id="modal-title">{selected.title}</h2>
               <p className="modal-lead">{selected.description}</p>
               <div className="modal-details">
-                <div><span>DESAFIO</span><p>{selected.challenge}</p></div>
-                <div><span>SOLUÇÃO</span><p>{selected.solution}</p></div>
+                <div><span>{t.projects.challenge}</span><p>{selected.challenge}</p></div>
+                <div><span>{t.projects.solution}</span><p>{selected.solution}</p></div>
               </div>
-              <div className="modal-stack">{selected.stack.map((item) => <span key={item}>{item}</span>)}</div>
+              <div className="modal-footer">
+                <div className="modal-stack">{selected.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                <a className="modal-project-link" href={selected.url} target="_blank" rel="noreferrer">
+                  {t.projects.visitFull} <ArrowIcon />
+                </a>
+              </div>
             </div>
           </article>
         </div>

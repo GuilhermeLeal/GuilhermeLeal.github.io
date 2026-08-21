@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata = {
   title: "Guilherme Gordilho — Portfólio",
   description:
-    "Projetos de desenvolvimento de software, interfaces web, dados e estudos de DevOps de Guilherme Gordilho.",
+    "Projetos de desenvolvimento de software, interfaces web e estudos de DevOps de Guilherme Gordilho.",
 };
 
 export const viewport = {
