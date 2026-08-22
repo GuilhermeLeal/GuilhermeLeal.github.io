@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const projects = [
   {
@@ -111,6 +111,7 @@ const translations = {
       homeLabel: "Início",
       projects: "Projetos",
       profile: "Perfil",
+      skills: "Competências",
       contact: "Contato",
       navigationLabel: "Navegação principal",
       languageLabel: "Selecionar idioma",
@@ -157,6 +158,34 @@ const translations = {
         "Disponível para oportunidades em desenvolvimento de software, DevOps, dados e suporte técnico.",
       revisit: "Revisitar projetos",
     },
+    skills: {
+      title: "EXPLORE MINHAS COMPETÊNCIAS",
+      hardTitle: "Hard Skills",
+      softTitle: "Soft Skills",
+      openHard: "Abrir Hard Skills",
+      openSoft: "Abrir Soft Skills",
+      closeHard: "Fechar Hard Skills",
+      closeSoft: "Fechar Soft Skills",
+      hardGroups: [
+        {
+          title: "Desenvolvimento",
+          items: ["HTML", "CSS", "JavaScript", "TypeScript", "Python", "Angular", "Spring Boot", "APIs REST"],
+        },
+        { title: "Dados e serviços", items: ["SQL", "AWS"] },
+        { title: "Ferramentas e DevOps", items: ["Git", "GitHub", "Docker"] },
+        { title: "Idiomas", items: ["Inglês — intermediário/avançado"] },
+      ],
+      softItems: [
+        "Aprendizado contínuo",
+        "Trabalho em equipe",
+        "Comunicação",
+        "Organização",
+        "Adaptabilidade",
+        "Resolução de problemas",
+        "Responsabilidade",
+        "Proatividade",
+      ],
+    },
     contact: {
       number: "03 / CONTATO",
       title: "Vamos conversar?",
@@ -186,6 +215,7 @@ const translations = {
       homeLabel: "Home",
       projects: "Projects",
       profile: "Profile",
+      skills: "Skills",
       contact: "Contact",
       navigationLabel: "Main navigation",
       languageLabel: "Select language",
@@ -231,6 +261,34 @@ const translations = {
       availability:
         "Available for opportunities in software development, DevOps, data, and technical support.",
       revisit: "Revisit projects",
+    },
+    skills: {
+      title: "EXPLORE MY SKILLS",
+      hardTitle: "Hard Skills",
+      softTitle: "Soft Skills",
+      openHard: "Open Hard Skills",
+      openSoft: "Open Soft Skills",
+      closeHard: "Close Hard Skills",
+      closeSoft: "Close Soft Skills",
+      hardGroups: [
+        {
+          title: "Development",
+          items: ["HTML", "CSS", "JavaScript", "TypeScript", "Python", "Angular", "Spring Boot", "REST APIs"],
+        },
+        { title: "Data and services", items: ["SQL", "AWS"] },
+        { title: "Tools and DevOps", items: ["Git", "GitHub", "Docker"] },
+        { title: "Languages", items: ["English — intermediate/advanced"] },
+      ],
+      softItems: [
+        "Continuous learning",
+        "Teamwork",
+        "Communication",
+        "Organization",
+        "Adaptability",
+        "Problem solving",
+        "Responsibility",
+        "Proactivity",
+      ],
     },
     contact: {
       number: "03 / CONTACT",
@@ -477,7 +535,10 @@ function ProjectVisual({ project, large = false }) {
 export default function Home() {
   const [language, setLanguage] = useState("pt");
   const [selectedId, setSelectedId] = useState(null);
+  const [activeSkillsDrawer, setActiveSkillsDrawer] = useState(null);
   const [dark, setDark] = useState(true);
+  const drawerSwitchTimer = useRef(null);
+  const skillsTabRefs = useRef({});
   const t = translations[language];
 
   const localizedProjects = useMemo(
@@ -511,6 +572,52 @@ export default function Home() {
     };
   }, [selected]);
 
+  useEffect(() => () => window.clearTimeout(drawerSwitchTimer.current), []);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key !== "Escape" || !activeSkillsDrawer) return;
+
+      const drawerToFocus = activeSkillsDrawer;
+      window.clearTimeout(drawerSwitchTimer.current);
+      setActiveSkillsDrawer(null);
+      window.requestAnimationFrame(() => skillsTabRefs.current[drawerToFocus]?.focus());
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeSkillsDrawer]);
+
+  const toggleSkillsDrawer = (drawer) => {
+    window.clearTimeout(drawerSwitchTimer.current);
+
+    if (activeSkillsDrawer === drawer) {
+      setActiveSkillsDrawer(null);
+      return;
+    }
+
+    if (activeSkillsDrawer) {
+      setActiveSkillsDrawer(null);
+      drawerSwitchTimer.current = window.setTimeout(() => {
+        setActiveSkillsDrawer(drawer);
+        drawerSwitchTimer.current = null;
+      }, 380);
+      return;
+    }
+
+    setActiveSkillsDrawer(drawer);
+  };
+
+  const closeSkillsDrawer = (restoreFocus = false) => {
+    const drawerToFocus = activeSkillsDrawer;
+    window.clearTimeout(drawerSwitchTimer.current);
+    setActiveSkillsDrawer(null);
+
+    if (restoreFocus && drawerToFocus) {
+      window.requestAnimationFrame(() => skillsTabRefs.current[drawerToFocus]?.focus());
+    }
+  };
+
   return (
     <main>
       <header className="nav shell">
@@ -520,6 +627,7 @@ export default function Home() {
         <nav aria-label={t.nav.navigationLabel}>
           <a className="nav-link" href="#projetos">{t.nav.projects}</a>
           <a className="nav-link" href="#perfil">{t.nav.profile}</a>
+          <a className="nav-link" href="#competencias">{t.nav.skills}</a>
           <a className="nav-link" href="#contato">{t.nav.contact}</a>
           <LanguageSwitcher language={language} label={t.nav.languageLabel} onChange={setLanguage} />
           <button
@@ -618,6 +726,126 @@ export default function Home() {
             <strong>{t.profile.invitation}</strong>
             <p>{t.profile.availability}</p>
             <a href="#projetos">{t.profile.revisit} <ArrowIcon /></a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={`skills-section ${activeSkillsDrawer ? "has-open-drawer" : ""}`}
+        id="competencias"
+        aria-labelledby="skills-title"
+        onMouseDown={(event) => {
+          if (activeSkillsDrawer && !event.target.closest(".skills-drawer")) closeSkillsDrawer();
+        }}
+      >
+        <div className="skills-scrim" aria-hidden="true" />
+        <div className="skills-center shell">
+          <h2 id="skills-title">{t.skills.title}</h2>
+          <p className="skills-direction" aria-label={`${t.skills.hardTitle}, ${t.skills.softTitle}`}>
+            <span aria-hidden="true">←</span>
+            <span>{t.skills.hardTitle.toUpperCase()}</span>
+            <span>{t.skills.softTitle.toUpperCase()}</span>
+            <span aria-hidden="true">→</span>
+          </p>
+        </div>
+
+        <div className={`skills-drawer skills-drawer-left ${activeSkillsDrawer === "hard" ? "is-open" : ""}`}>
+          <div
+            className="skills-panel"
+            id="hard-skills-panel"
+            role="region"
+            aria-labelledby="hard-skills-tab"
+            aria-hidden={activeSkillsDrawer !== "hard"}
+          >
+            <div className="skills-panel-inner">
+              <div className="skills-panel-heading">
+                <div>
+                  <span>01</span>
+                  <h3>{t.skills.hardTitle}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="skills-close"
+                  onClick={() => closeSkillsDrawer(true)}
+                  aria-label={t.skills.closeHard}
+                  tabIndex={activeSkillsDrawer === "hard" ? 0 : -1}
+                >
+                  <CloseIcon />
+                </button>
+              </div>
+              <div className="hard-skills-groups">
+                {t.skills.hardGroups.map((group) => (
+                  <div className="skill-group" key={group.title}>
+                    <h4>{group.title}</h4>
+                    <div className="skill-tags">
+                      {group.items.map((item) => <span key={item}>{item}</span>)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="skills-tab"
+            id="hard-skills-tab"
+            ref={(node) => { skillsTabRefs.current.hard = node; }}
+            onClick={() => toggleSkillsDrawer("hard")}
+            aria-expanded={activeSkillsDrawer === "hard"}
+            aria-controls="hard-skills-panel"
+            aria-label={activeSkillsDrawer === "hard" ? t.skills.closeHard : t.skills.openHard}
+          >
+            <span>{t.skills.hardTitle}</span>
+            <ArrowIcon />
+          </button>
+        </div>
+
+        <div className={`skills-drawer skills-drawer-right ${activeSkillsDrawer === "soft" ? "is-open" : ""}`}>
+          <button
+            type="button"
+            className="skills-tab"
+            id="soft-skills-tab"
+            ref={(node) => { skillsTabRefs.current.soft = node; }}
+            onClick={() => toggleSkillsDrawer("soft")}
+            aria-expanded={activeSkillsDrawer === "soft"}
+            aria-controls="soft-skills-panel"
+            aria-label={activeSkillsDrawer === "soft" ? t.skills.closeSoft : t.skills.openSoft}
+          >
+            <span>{t.skills.softTitle}</span>
+            <ArrowIcon />
+          </button>
+          <div
+            className="skills-panel"
+            id="soft-skills-panel"
+            role="region"
+            aria-labelledby="soft-skills-tab"
+            aria-hidden={activeSkillsDrawer !== "soft"}
+          >
+            <div className="skills-panel-inner">
+              <div className="skills-panel-heading">
+                <div>
+                  <span>02</span>
+                  <h3>{t.skills.softTitle}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="skills-close"
+                  onClick={() => closeSkillsDrawer(true)}
+                  aria-label={t.skills.closeSoft}
+                  tabIndex={activeSkillsDrawer === "soft" ? 0 : -1}
+                >
+                  <CloseIcon />
+                </button>
+              </div>
+              <div className="soft-skills-grid">
+                {t.skills.softItems.map((item, index) => (
+                  <div className="soft-skill-card" key={item}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{item}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
