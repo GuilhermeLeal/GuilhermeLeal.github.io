@@ -110,7 +110,7 @@ const translations = {
     nav: {
       homeLabel: "Início",
       projects: "Projetos",
-      profile: "Perfil",
+      journey: "Trajetória",
       skills: "Competências",
       contact: "Contato",
       navigationLabel: "Navegação principal",
@@ -144,19 +144,44 @@ const translations = {
       solution: "SOLUÇÃO",
       close: "Fechar detalhes",
     },
-    profile: {
-      number: "02 / PERFIL",
-      title: "Aprender, construir e melhorar — nessa ordem, sempre em movimento.",
-      firstParagraph:
-        "Graduado em Ciência da Computação e atualmente cursando pós-graduação em DevOps na CESAR School. Minha trajetória passa por desenvolvimento web, análise de dados e estudos de infraestrutura, sempre com atenção a soluções compreensíveis e bem organizadas.",
-      secondParagraph:
-        "Busco oportunidades para aplicar essa base em equipe, aprofundar competências e contribuir com produtos que resolvam problemas reais.",
-      skillsLabel: "Competências",
-      nextStep: "PRÓXIMO PASSO",
-      invitation: "Vamos construir algo que faça sentido.",
-      availability:
-        "Disponível para oportunidades em desenvolvimento de software, DevOps, dados e suporte técnico.",
-      revisit: "Revisitar projetos",
+    journey: {
+      number: "02 / TRAJETÓRIA",
+      title: "Construindo minha trajetória em desenvolvimento de software.",
+      introduction: [
+        "Sou formado em Ciência da Computação e atualmente curso uma pós-graduação em DevOps na CESAR School. Ao longo da minha formação e das minhas experiências, tive contato com desenvolvimento web, análise de dados, infraestrutura e suporte técnico, fortalecendo habilidades como lógica de programação, organização e resolução de problemas.",
+        "Atualmente, direciono minha carreira para o Desenvolvimento Full Stack e o Desenvolvimento de Software. Busco uma oportunidade para aplicar meus conhecimentos, colaborar com uma equipe e continuar evoluindo por meio de novos desafios, cursos e projetos.",
+      ],
+      educationTitle: "Formação",
+      education: [
+        "Ciência da Computação — graduação concluída",
+        "DevOps — pós-graduação em andamento na CESAR School",
+      ],
+      experienceTitle: "Experiências",
+      experiences: [
+        {
+          role: "Estagiário em Análise de Dados",
+          company: "Compass UOL",
+          period: "nov. de 2023 – mar. de 2024",
+          description:
+            "Participação em um programa intensivo de formação prática, com desenvolvimento de projetos e atividades voltadas à análise de dados e ao uso de tecnologias em ambiente colaborativo.",
+          activities: [
+            "Desenvolvimento de projetos envolvendo manipulação e análise de dados com Python e SQL.",
+            "Utilização de AWS, Git e Linux em atividades de aprendizado e desenvolvimento.",
+            "Aplicação de boas práticas de versionamento e organização de código.",
+            "Evolução em lógica de programação e estruturação de soluções técnicas.",
+            "Colaboração com colegas, compartilhando conhecimentos e auxiliando na resolução de dúvidas relacionadas a Python, SQL, Git e Linux.",
+          ],
+        },
+        {
+          role: "Suporte Técnico — Freelancer / Autônomo",
+          period: "2022 – atual",
+          activities: [
+            "Instalação, configuração e manutenção de sistemas Windows e Linux.",
+            "Suporte técnico remoto e presencial para usuários e pequenos negócios.",
+            "Diagnóstico e resolução de problemas relacionados a hardware, software e conectividade.",
+          ],
+        },
+      ],
     },
     skills: {
       title: "EXPLORE MINHAS COMPETÊNCIAS",
@@ -214,7 +239,7 @@ const translations = {
     nav: {
       homeLabel: "Home",
       projects: "Projects",
-      profile: "Profile",
+      journey: "Journey",
       skills: "Skills",
       contact: "Contact",
       navigationLabel: "Main navigation",
@@ -248,19 +273,44 @@ const translations = {
       solution: "SOLUTION",
       close: "Close details",
     },
-    profile: {
-      number: "02 / PROFILE",
-      title: "Learn, build, and improve — in that order, always moving forward.",
-      firstParagraph:
-        "I hold a degree in Computer Science and am currently pursuing a postgraduate degree in DevOps at CESAR School. My path spans web development, data analysis, and infrastructure studies, always focused on clear and well-organized solutions.",
-      secondParagraph:
-        "I'm looking for opportunities to apply this foundation within a team, deepen my skills, and contribute to products that solve real problems.",
-      skillsLabel: "Skills",
-      nextStep: "NEXT STEP",
-      invitation: "Let's build something meaningful.",
-      availability:
-        "Available for opportunities in software development, DevOps, data, and technical support.",
-      revisit: "Revisit projects",
+    journey: {
+      number: "02 / JOURNEY",
+      title: "Building my career in software development.",
+      introduction: [
+        "I hold a degree in Computer Science and I am currently pursuing a postgraduate degree in DevOps at CESAR School. Throughout my education and previous experiences, I have worked with web development, data analysis, infrastructure, and technical support, strengthening skills such as programming logic, organization, and problem-solving.",
+        "I am currently focusing my career on Full Stack and Software Development. I am seeking an opportunity to apply my knowledge, collaborate with a team, and continue growing through new challenges, courses, and projects.",
+      ],
+      educationTitle: "Education",
+      education: [
+        "Computer Science — degree completed",
+        "DevOps — postgraduate degree in progress at CESAR School",
+      ],
+      experienceTitle: "Experience",
+      experiences: [
+        {
+          role: "Data Analysis Intern",
+          company: "Compass UOL",
+          period: "Nov 2023 – Mar 2024",
+          description:
+            "Participated in an intensive hands-on training program involving projects and activities focused on data analysis and the use of technologies in a collaborative environment.",
+          activities: [
+            "Developed projects involving data manipulation and analysis using Python and SQL.",
+            "Used AWS, Git, and Linux in learning and development activities.",
+            "Applied good practices for version control and code organization.",
+            "Improved programming logic and the structuring of technical solutions.",
+            "Collaborated with colleagues by sharing knowledge and helping resolve questions involving Python, SQL, Git, and Linux.",
+          ],
+        },
+        {
+          role: "Freelance Technical Support",
+          period: "2022 – Present",
+          activities: [
+            "Installed, configured, and maintained Windows and Linux systems.",
+            "Provided remote and on-site technical support to users and small businesses.",
+            "Diagnosed and resolved hardware, software, and connectivity issues.",
+          ],
+        },
+      ],
     },
     skills: {
       title: "EXPLORE MY SKILLS",
@@ -684,7 +734,7 @@ export default function Home() {
         </a>
         <nav aria-label={t.nav.navigationLabel}>
           <a className="nav-link language-transition-region" href="#projetos">{t.nav.projects}</a>
-          <a className="nav-link language-transition-region" href="#perfil">{t.nav.profile}</a>
+          <a className="nav-link language-transition-region" href="#trajetoria">{t.nav.journey}</a>
           <a className="nav-link language-transition-region" href="#competencias">{t.nav.skills}</a>
           <a className="nav-link language-transition-region" href="#contato">{t.nav.contact}</a>
           <LanguageSwitcher
@@ -762,35 +812,43 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="profile-section" id="perfil">
-        <div className="shell profile-grid">
-          <div>
-            <span className="section-number">{t.profile.number}</span>
-            <h2>{t.profile.title}</h2>
-          </div>
-          <div className="profile-copy">
-            <p>{t.profile.firstParagraph}</p>
-            <p>{t.profile.secondParagraph}</p>
-            <div className="skill-cloud" aria-label={t.profile.skillsLabel}>
-              {[
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "TypeScript",
-                "Python",
-                "SQL",
-                "Git & GitHub",
-                "Docker",
-                "AWS",
-                "Angular",
-              ].map((skill) => <span key={skill}>{skill}</span>)}
+      <section className="journey-section" id="trajetoria" aria-labelledby="journey-title">
+        <div className="shell journey-grid">
+          <div className="journey-introduction">
+            <span className="section-number">{t.journey.number}</span>
+            <h2 id="journey-title">{t.journey.title}</h2>
+
+            <div className="journey-copy">
+              {t.journey.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+
+            <div className="education-block">
+              <h3>{t.journey.educationTitle}</h3>
+              <ul>
+                {t.journey.education.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </div>
           </div>
-          <div className="availability-card">
-            <span>{t.profile.nextStep}</span>
-            <strong>{t.profile.invitation}</strong>
-            <p>{t.profile.availability}</p>
-            <a href="#projetos">{t.profile.revisit} <ArrowIcon /></a>
+
+          <div className="journey-experience">
+            <h3>{t.journey.experienceTitle}</h3>
+            <div className="experience-timeline">
+              {t.journey.experiences.map((experience) => (
+                <article className="experience-card" key={`${experience.role}-${experience.period}`}>
+                  <div className="experience-heading">
+                    <div>
+                      <h4>{experience.role}</h4>
+                      {experience.company && <strong>{experience.company}</strong>}
+                    </div>
+                    <time>{experience.period}</time>
+                  </div>
+                  {experience.description && <p>{experience.description}</p>}
+                  <ul>
+                    {experience.activities.map((activity) => <li key={activity}>{activity}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

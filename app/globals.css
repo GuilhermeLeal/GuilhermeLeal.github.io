@@ -233,7 +233,7 @@ main[data-language-phase="entering"] .language-transition-region {
 .projects-section { padding: 128px 0 150px; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; margin-bottom: 46px; }
 .section-number { color: var(--accent); font-size: 11px; letter-spacing: .14em; font-weight: 600; }
-.section-heading h2, .profile-grid h2 { margin: 14px 0 0; font: 600 clamp(40px, 5vw, 68px)/1.05 "Manrope", sans-serif; letter-spacing: -.055em; }
+.section-heading h2 { margin: 14px 0 0; font: 600 clamp(40px, 5vw, 68px)/1.05 "Manrope", sans-serif; letter-spacing: -.055em; }
 .section-heading > p { max-width: 380px; color: var(--muted); line-height: 1.65; margin: 0 0 7px; }
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 .project-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .28s ease, box-shadow .28s ease; }
@@ -271,18 +271,199 @@ main[data-language-phase="entering"] .language-transition-region {
 .project-actions svg { width: 17px; transition: transform .2s ease; }
 .project-actions button:hover svg, .project-actions a:hover svg { transform: translateX(4px); }
 
-.profile-section { background: var(--bg-elevated); padding: 128px 0; border-top: 1px solid var(--line); }
-.profile-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px 90px; align-items: start; }
-.profile-grid h2 { max-width: 640px; }
-.profile-copy { padding-top: 30px; }
-.profile-copy p { color: var(--muted); font-size: 17px; line-height: 1.75; margin: 0 0 18px; }
-.skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
-.skill-cloud span, .modal-stack span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 12px; }
-.availability-card { grid-column: 1 / -1; margin-top: 18px; padding: 42px; border-radius: 24px; background: var(--accent); color: var(--accent-ink); display: grid; grid-template-columns: .35fr 1fr 1fr; gap: 40px; align-items: center; }
-.availability-card > span { font-size: 10px; letter-spacing: .14em; font-weight: 700; }
-.availability-card strong { font: 600 27px/1.25 "Manrope"; letter-spacing: -.04em; }
-.availability-card p { margin: 0; line-height: 1.55; opacity: .72; }
-.availability-card a { grid-column: 3; display: flex; align-items: center; gap: 9px; justify-self: start; font-weight: 600; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.journey-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 128px 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg-elevated);
+  scroll-margin-top: 24px;
+}
+.journey-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  right: 0;
+  width: min(760px, 74vw);
+  height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb),.1), transparent 67%);
+  pointer-events: none;
+}
+.journey-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(64px, 7vw, 94px);
+  align-items: start;
+  padding: clamp(38px, 5vw, 62px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb),.045), transparent 42%), var(--surface);
+  box-shadow: 0 26px 80px rgba(0,0,0,.16), inset 0 0 48px rgba(var(--accent-rgb),.025);
+}
+.journey-grid::after {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: 56px;
+  left: 47.5%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(var(--accent-rgb),.36) 18%, rgba(var(--accent-rgb),.16) 82%, transparent);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb),.18);
+  pointer-events: none;
+}
+.journey-introduction,
+.journey-experience,
+.experience-heading > div { min-width: 0; }
+.journey-introduction h2 {
+  max-width: 570px;
+  margin: 14px 0 0;
+  font: 600 clamp(40px, 4.4vw, 60px)/1.06 "Manrope", sans-serif;
+  letter-spacing: -.055em;
+}
+.journey-copy { margin-top: 34px; }
+.journey-copy p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.education-block {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.education-block h3 {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.education-block ul,
+.experience-card ul { margin: 0; padding: 0; list-style: none; }
+.education-block li {
+  position: relative;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.education-block li + li { margin-top: 8px; }
+.education-block li::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 9px rgba(var(--accent-rgb),.46);
+}
+.journey-experience > h3 {
+  margin: 2px 0 27px;
+  font: 600 30px/1.15 "Manrope", sans-serif;
+  letter-spacing: -.04em;
+}
+.experience-timeline { position: relative; padding-left: 32px; }
+.experience-timeline::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 6px;
+  width: 1px;
+  background: linear-gradient(var(--accent), rgba(var(--accent-rgb),.22));
+  box-shadow: 0 0 12px rgba(var(--accent-rgb),.24);
+}
+.experience-card {
+  position: relative;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+  transition: transform .26s ease, border-color .26s ease, box-shadow .26s ease, background .26s ease;
+}
+.experience-card + .experience-card { margin-top: 22px; }
+.experience-card::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: -32px;
+  width: 13px;
+  height: 13px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb),.48), 0 0 14px rgba(var(--accent-rgb),.55);
+}
+.experience-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--accent-rgb),.5);
+  background: color-mix(in srgb, var(--surface-2) 86%, var(--accent));
+  box-shadow: 0 17px 42px rgba(0,0,0,.2), 0 0 24px rgba(var(--accent-rgb),.055);
+}
+.experience-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  align-items: start;
+}
+.experience-heading h4 {
+  margin: 0;
+  font: 600 22px/1.22 "Manrope", sans-serif;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+.experience-heading strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.experience-heading time {
+  padding: 6px 9px;
+  border: 1px solid rgba(var(--accent-rgb),.25);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(var(--accent-rgb),.055);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.experience-card > p {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.experience-card ul { margin-top: 19px; }
+.experience-card li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.experience-card li + li { margin-top: 9px; }
+.experience-card li::before {
+  content: "";
+  position: absolute;
+  top: .66em;
+  left: 0;
+  width: 5px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(var(--accent-rgb),.45);
+}
+.modal-stack span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 12px; }
 
 .skills-section {
   min-height: 760px;
@@ -526,11 +707,10 @@ main[data-language-phase="entering"] .language-transition-region {
   .hero-title-role { font-size: .58em; }
   .projects-grid { grid-template-columns: 1fr; }
   .section-heading { align-items: start; flex-direction: column; gap: 20px; }
-  .profile-grid { grid-template-columns: 1fr; gap: 30px; }
+  .journey-grid { grid-template-columns: 1fr; gap: 42px; }
+  .journey-grid::after { display: none; }
+  .journey-experience { padding-top: 40px; border-top: 1px solid var(--line); }
   .contact-heading { grid-template-columns: 1fr; align-items: start; gap: 22px; }
-  .availability-card { grid-template-columns: 1fr 1fr; }
-  .availability-card p { grid-column: 1 / -1; }
-  .availability-card a { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
@@ -615,13 +795,17 @@ main[data-language-phase="entering"] .language-transition-region {
   .hero-monogram { font-size: 205px; }
   .scroll-note { display: none; }
   .projects-section { padding-top: 88px; }
-  .profile-section { padding: 88px 0; }
-  .section-heading h2, .profile-grid h2, .contact-heading h2 { font-size: 42px; }
+  .journey-section { padding: 88px 0; }
+  .journey-grid { gap: 34px; padding: 30px 25px; border-radius: 22px; }
+  .journey-introduction h2,
+  .section-heading h2,
+  .contact-heading h2 { font-size: 42px; }
+  .journey-copy { margin-top: 28px; }
+  .journey-copy p { font-size: 15px; }
+  .journey-experience { padding-top: 34px; }
   .project-visual, .project-visual.large { height: 270px; }
   .epic-widget, .calm-widget { min-width: 220px; width: 78%; }
   .project-info { padding: 22px; }
-  .availability-card { grid-template-columns: 1fr; padding: 30px 25px; gap: 18px; }
-  .availability-card p, .availability-card a { grid-column: 1; }
   .contact-inner { padding-top: 88px; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-link { min-height: 104px; padding: 20px; }
@@ -634,6 +818,18 @@ main[data-language-phase="entering"] .language-transition-region {
 }
 
 @media (max-width: 480px) {
+  .journey-section { padding: 74px 0; }
+  .journey-grid { padding: 25px 18px; }
+  .journey-introduction h2 { font-size: clamp(34px, 10.5vw, 42px); }
+  .journey-copy p { line-height: 1.68; }
+  .journey-experience > h3 { font-size: 27px; }
+  .experience-timeline { padding-left: 25px; }
+  .experience-timeline::before { left: 5px; }
+  .experience-card { padding: 21px 18px; }
+  .experience-card::before { top: 25px; left: -26px; }
+  .experience-heading { grid-template-columns: 1fr; }
+  .experience-heading h4 { font-size: 20px; }
+  .experience-heading time { justify-self: start; }
   .skills-section { padding: 86px 14px; }
   .skills-center { margin-bottom: 34px; }
   .skills-center h2 { font-size: clamp(31px, 10vw, 42px); }
