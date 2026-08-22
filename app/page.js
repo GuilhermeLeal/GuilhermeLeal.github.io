@@ -479,31 +479,55 @@ function TypewriterTitle({ greeting, developer, roles, accessibleTitle }) {
   );
 }
 
-function LanguageSwitcher({ language, label, onChange }) {
+function LanguageSwitcher({ language, visualLanguage, label, isChanging, onChange }) {
+  const accessibility = language === "pt"
+    ? {
+        pt: language === "pt" ? "Português selecionado" : "Alterar idioma para português",
+        en: language === "en" ? "Inglês selecionado" : "Alterar idioma para inglês",
+        status: language === "pt" ? "Português selecionado" : "Inglês selecionado",
+      }
+    : {
+        pt: language === "pt" ? "Portuguese selected" : "Change language to Portuguese",
+        en: language === "en" ? "English selected" : "Change language to English",
+        status: language === "pt" ? "Portuguese selected" : "English selected",
+      };
+
   return (
-    <div className="language-switcher" role="group" aria-label={label}>
+    <div
+      className={`language-switcher ${isChanging ? "is-changing" : ""}`}
+      data-language={visualLanguage}
+      role="group"
+      aria-label={label}
+      aria-busy={isChanging}
+    >
+      <span className="language-lever" aria-hidden="true" />
       <button
         type="button"
-        className={language === "pt" ? "active" : ""}
+        className={visualLanguage === "pt" ? "is-visual-active" : ""}
         onClick={() => onChange("pt")}
-        aria-label="Português"
+        aria-label={accessibility.pt}
         aria-pressed={language === "pt"}
-        title="Português"
+        aria-disabled={isChanging || language === "pt"}
+        title={accessibility.pt}
       >
         <FlagIcon country="br" />
         <span>PT</span>
       </button>
       <button
         type="button"
-        className={language === "en" ? "active" : ""}
+        className={visualLanguage === "en" ? "is-visual-active" : ""}
         onClick={() => onChange("en")}
-        aria-label="English"
+        aria-label={accessibility.en}
         aria-pressed={language === "en"}
-        title="English"
+        aria-disabled={isChanging || language === "en"}
+        title={accessibility.en}
       >
         <FlagIcon country="us" />
         <span>EN</span>
       </button>
+      <span className="sr-only" role="status" aria-live="polite">
+        {accessibility.status}
+      </span>
     </div>
   );
 }
@@ -534,10 +558,15 @@ function ProjectVisual({ project, large = false }) {
 
 export default function Home() {
   const [language, setLanguage] = useState("pt");
+  const [pendingLanguage, setPendingLanguage] = useState(null);
+  const [languagePhase, setLanguagePhase] = useState("idle");
   const [selectedId, setSelectedId] = useState(null);
   const [activeSkillsDrawer, setActiveSkillsDrawer] = useState(null);
   const [dark, setDark] = useState(true);
   const drawerSwitchTimer = useRef(null);
+  const languageSwapTimer = useRef(null);
+  const languageFinishTimer = useRef(null);
+  const languageTransitioning = useRef(false);
   const skillsTabRefs = useRef({});
   const t = translations[language];
 
@@ -573,6 +602,11 @@ export default function Home() {
   }, [selected]);
 
   useEffect(() => () => window.clearTimeout(drawerSwitchTimer.current), []);
+
+  useEffect(() => () => {
+    window.clearTimeout(languageSwapTimer.current);
+    window.clearTimeout(languageFinishTimer.current);
+  }, []);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -618,18 +652,48 @@ export default function Home() {
     }
   };
 
+  const changeLanguage = (nextLanguage) => {
+    if (nextLanguage === language || languageTransitioning.current) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLanguage(nextLanguage);
+      return;
+    }
+
+    languageTransitioning.current = true;
+    setPendingLanguage(nextLanguage);
+    setLanguagePhase("exiting");
+
+    languageSwapTimer.current = window.setTimeout(() => {
+      setLanguage(nextLanguage);
+      setLanguagePhase("entering");
+
+      languageFinishTimer.current = window.setTimeout(() => {
+        setLanguagePhase("idle");
+        setPendingLanguage(null);
+        languageTransitioning.current = false;
+      }, 220);
+    }, 140);
+  };
+
   return (
-    <main>
+    <main data-language-phase={languagePhase}>
       <header className="nav shell">
         <a className="brand" href="#inicio" aria-label={t.nav.homeLabel}>
           GG<span>.</span>
         </a>
         <nav aria-label={t.nav.navigationLabel}>
-          <a className="nav-link" href="#projetos">{t.nav.projects}</a>
-          <a className="nav-link" href="#perfil">{t.nav.profile}</a>
-          <a className="nav-link" href="#competencias">{t.nav.skills}</a>
-          <a className="nav-link" href="#contato">{t.nav.contact}</a>
-          <LanguageSwitcher language={language} label={t.nav.languageLabel} onChange={setLanguage} />
+          <a className="nav-link language-transition-region" href="#projetos">{t.nav.projects}</a>
+          <a className="nav-link language-transition-region" href="#perfil">{t.nav.profile}</a>
+          <a className="nav-link language-transition-region" href="#competencias">{t.nav.skills}</a>
+          <a className="nav-link language-transition-region" href="#contato">{t.nav.contact}</a>
+          <LanguageSwitcher
+            language={language}
+            visualLanguage={pendingLanguage ?? language}
+            label={t.nav.languageLabel}
+            isChanging={languagePhase !== "idle"}
+            onChange={changeLanguage}
+          />
           <button
             className="theme-button"
             type="button"
@@ -642,6 +706,7 @@ export default function Home() {
         </nav>
       </header>
 
+      <div className="language-content">
       <section className="hero shell" id="inicio">
         <div className="hero-copy">
           <div className="eyebrow"><i /> {t.hero.eyebrow}</div>
@@ -708,6 +773,8 @@ export default function Home() {
             <p>{t.profile.secondParagraph}</p>
             <div className="skill-cloud" aria-label={t.profile.skillsLabel}>
               {[
+                "HTML",
+                "CSS",
                 "JavaScript",
                 "TypeScript",
                 "Python",
@@ -715,8 +782,6 @@ export default function Home() {
                 "Git & GitHub",
                 "Docker",
                 "AWS",
-                "Firebase",
-                "Java",
                 "Angular",
               ].map((skill) => <span key={skill}>{skill}</span>)}
             </div>
@@ -888,6 +953,7 @@ export default function Home() {
           <a href="#inicio">{t.footer.backToTop}</a>
         </div>
       </footer>
+      </div>
 
       {selected && (
         <div
@@ -895,7 +961,7 @@ export default function Home() {
           role="presentation"
           onMouseDown={(event) => event.target === event.currentTarget && setSelectedId(null)}
         >
-          <article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <article className="project-modal language-transition-region" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <button
               className="modal-close"
               type="button"
