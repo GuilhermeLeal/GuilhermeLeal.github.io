@@ -94,7 +94,7 @@ const contactLinks = [
   {
     id: "whatsapp",
     href: "https://wa.me/5581995911954",
-    detail: "+55 81 99591-1954",
+    detail: "guilhermelealg",
     external: true,
   },
   {
