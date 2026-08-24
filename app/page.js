@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const projects = [
@@ -767,12 +768,20 @@ export default function Home() {
           </a>
         </div>
         <div className="hero-side" aria-label={t.hero.summaryLabel}>
-          <div className="hero-monogram">G</div>
+          <div className="hero-portrait">
+            <Image
+              src="/images/guilherme-gordilho.webp"
+              alt="Foto de Guilherme Gordilho"
+              fill
+              priority
+              sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 900px) min(440px, calc(100vw - 48px)), 360px"
+            />
+          </div>
+          <div className="status-pill"><i /> {t.hero.status}</div>
           <div className="hero-stats">
             <div><strong>02</strong><span>{t.hero.projectsStat}</span></div>
             <div><strong>02</strong><span>{t.hero.liveStat}</span></div>
           </div>
-          <div className="status-pill"><i /> {t.hero.status}</div>
         </div>
         <div className="scroll-note"><span>{t.hero.scroll}</span><i /></div>
       </section>
