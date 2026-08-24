@@ -193,7 +193,7 @@ main[data-language-phase="entering"] .language-transition-region {
   margin: 26px 0 34px;
 }
 .hero-title-visual, .hero-title-greeting { display: block; }
-.hero-title-greeting { white-space: nowrap; }
+.hero-title-greeting { font-size: .9em; white-space: nowrap; }
 .hero-title-role { display: flex; align-items: baseline; gap: .22em; margin-top: .18em; font-size: .5em; line-height: 1.15; letter-spacing: -.05em; white-space: nowrap; }
 .typing-slot { display: inline-flex; align-items: baseline; width: 11ch; color: var(--accent); }
 .typing-text { color: var(--accent); }
