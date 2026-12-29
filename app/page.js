@@ -136,7 +136,66 @@ const projects = [
   },
 ];
 
-const publishedSites = projects.filter((project) => project.url).length;
+const otherProjects = [
+  {
+    id: "simulator",
+    status: "privateSystem",
+    published: true,
+    stack: ["JavaScript", "HTML", "CSS", "localStorage"],
+    toolsLabel: "buildAndTests",
+    tools: ["Python", "Node.js", "Playwright"],
+    pt: {
+      title: "EPIC Simulador",
+      description:
+        "Criei um simulador para comparar propostas de até três fornecedores e estimar o custo de importação. A equipe pode ajustar o câmbio, o frete e os tributos, salvar cenários e gerar propostas em PDF.",
+    },
+    en: {
+      title: "EPIC Simulador",
+      description:
+        "I built a simulator to compare quotes from up to three suppliers and estimate import costs. The team can adjust exchange rates, freight and taxes, save scenarios and generate PDF proposals.",
+    },
+  },
+  {
+    id: "imports",
+    status: "privateSystem",
+    published: true,
+    stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "TypeScript", "React", "Vite", "Tailwind CSS", "openpyxl", "ReportLab", "pytest"],
+    toolsLabel: "infrastructure",
+    tools: ["AWS Lightsail", "Amazon S3", "CloudFormation", "Docker", "Docker Compose", "Nginx", "Cloudflare", "Bash"],
+    pt: {
+      title: "EPIC Import Control",
+      description:
+        "Substituí as planilhas de importação por um sistema que reúne pedidos, embarques e estoque. A equipe acompanha prazos, recebe alertas de atraso e simula o custo de cada operação.",
+    },
+    en: {
+      title: "EPIC Import Control",
+      description:
+        "I moved import tracking from spreadsheets into a system that brings together orders, shipments and inventory. The team can track deadlines, get delay alerts and estimate costs for each operation.",
+    },
+  },
+  {
+    id: "fitness",
+    status: "inDevelopment",
+    published: false,
+    stack: ["TypeScript", "React Native", "Expo", "Expo Router", "SQL", "ESLint"],
+    toolsLabel: "data",
+    tools: ["SQLite", "Supabase Auth", "PostgreSQL", "Supabase Storage", "Expo SecureStore"],
+    pt: {
+      title: "App de academia",
+      description:
+        "Estou criando um app para montar treinos, registrar cargas e repetições por série e consultar o histórico. Dá para treinar sem internet, retomar uma sessão e sincronizar os dados quando a conexão voltar.",
+    },
+    en: {
+      title: "Workout app",
+      description:
+        "I’m building an app for planning workouts, logging weights and reps for each set, and reviewing past sessions. Users can train offline, resume a workout and sync their data when they reconnect.",
+    },
+  },
+];
+
+const publishedSites =
+  projects.filter((project) => project.url).length +
+  otherProjects.filter((project) => project.published).length;
 
 const contactLinks = [
   {
@@ -209,6 +268,15 @@ const translations = {
       next: "Próximo projeto",
       pause: "Pausar rotação",
       play: "Retomar rotação",
+    },
+    otherProjects: {
+      title: "Outros Projetos",
+      privateSystem: "Sistema privado",
+      inDevelopment: "(em desenvolvimento)",
+      development: "Desenvolvimento",
+      infrastructure: "Infraestrutura",
+      buildAndTests: "Build e testes",
+      data: "Dados e sincronização",
     },
     journey: {
       number: "02 / TRAJETÓRIA",
@@ -343,6 +411,15 @@ const translations = {
       next: "Next project",
       pause: "Pause rotation",
       play: "Resume rotation",
+    },
+    otherProjects: {
+      title: "Other Projects",
+      privateSystem: "Private system",
+      inDevelopment: "(in development)",
+      development: "Development",
+      infrastructure: "Infrastructure",
+      buildAndTests: "Build and tests",
+      data: "Data and sync",
     },
     journey: {
       number: "02 / JOURNEY",
@@ -710,6 +787,58 @@ function ProjectCard({ project, labels, onSelect }) {
   );
 }
 
+function TechnologyList({ items }) {
+  return (
+    <dd>
+      {items.map((item, index) => (
+        <span key={item}>{item}{index < items.length - 1 && " ·"}</span>
+      ))}
+    </dd>
+  );
+}
+
+function OtherProjects({ language, labels }) {
+  return (
+    <section className="other-projects" aria-labelledby="other-projects-title">
+      <h2 id="other-projects-title">{labels.title}</h2>
+      <div className="other-projects-grid">
+        {otherProjects.map((project) => {
+          const { title, description } = project[language];
+          return (
+            <article className="other-project" key={project.id}>
+              <header>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {project.id === "imports" && (
+                    <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4" />
+                  )}
+                  {project.id === "simulator" && (
+                    <>
+                      <rect x="4" y="2" width="16" height="20" rx="2" />
+                      <path d="M8 6h8M8 11h.2m3.8 0h.2m3.8 0h.2M8 15h.2m3.8 0h.2M16 15v3.5M8 18.5h.2m3.8 0h.2" />
+                    </>
+                  )}
+                  {project.id === "fitness" && (
+                    <path d="M6.5 6.5h-3v11h3zM20.5 6.5h-3v11h3zM6.5 12h11M1.5 9v6M22.5 9v6" />
+                  )}
+                </svg>
+                <span>{labels[project.status]}</span>
+              </header>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <dl>
+                <dt>{labels.development}</dt>
+                <TechnologyList items={project.stack} />
+                <dt>{labels[project.toolsLabel]}</dt>
+                <TechnologyList items={project.tools} />
+              </dl>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 const CARD_TRAVEL_MS = 24000;
 
 function ProjectCarousel({ items, labels, onSelect, modalOpen }) {
@@ -1050,6 +1179,7 @@ export default function Home() {
           onSelect={setSelectedId}
           modalOpen={Boolean(selected)}
         />
+        <OtherProjects language={language} labels={t.otherProjects} />
       </section>
 
       <section className="journey-section" id="trajetoria" aria-labelledby="journey-title">
