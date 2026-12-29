@@ -9,34 +9,31 @@ const projects = [
     index: "01",
     title: "Epic Imp",
     url: "https://www.epicimp.com/",
-    tone: "epic",
     stack: ["React", "Responsive UI", "i18n", "Web"],
     content: {
       pt: {
         category: "Site institucional",
         status: "Projeto publicado",
-        short: "Serviços profissionais apresentados com clareza e impacto.",
+        short: "Importação e exportação para a indústria brasileira.",
         description:
           "Site institucional criado para apresentar os serviços da Epic Imp e transformar o interesse dos visitantes em pedidos de orçamento.",
         challenge:
           "Organizar a variedade de serviços em uma experiência direta, responsiva e fácil de navegar.",
         solution:
           "Interface moderna em React, com conteúdo em português e inglês, hierarquia visual objetiva e caminhos claros para contato.",
-        visualKicker: "Soluções profissionais",
-        visualMessage: "Sua ideia ganha forma.",
+        caption: "Importação & Exportação",
       },
       en: {
         category: "Business website",
         status: "Live project",
-        short: "Professional services presented with clarity and impact.",
+        short: "Import and export services for Brazilian industry.",
         description:
           "A business website built to showcase Epic Imp's services and turn visitor interest into quote requests.",
         challenge:
           "Organize a broad range of services into a direct, responsive experience that is easy to navigate.",
         solution:
           "A modern React interface with Portuguese and English content, clear visual hierarchy, and direct contact paths.",
-        visualKicker: "Professional solutions",
-        visualMessage: "Your idea takes shape.",
+        caption: "Import & Export",
       },
     },
   },
@@ -45,34 +42,95 @@ const projects = [
     index: "02",
     title: "Daniela Leal Psicóloga",
     url: "https://daniela-leal-psicologa.vercel.app/",
-    tone: "daniela",
     stack: ["React", "Tailwind CSS", "Responsive UI", "UX"],
     content: {
       pt: {
         category: "Landing page",
         status: "Projeto publicado",
-        short: "Uma presença digital acolhedora para cuidados em saúde mental.",
+        short: "Psicoterapia online para adultos com transtornos do humor.",
         description:
-          "Landing page profissional para apresentar a atuação de Daniela Leal em Terapia Cognitivo-Comportamental e seus atendimentos presenciais e online.",
+          "Landing page profissional para apresentar a atuação de Daniela Leal em Terapia Cognitivo-Comportamental e seus atendimentos online.",
         challenge:
           "Equilibrar acolhimento, confiança e objetividade em uma jornada sensível para quem busca atendimento psicológico.",
         solution:
           "Experiência responsiva em React, com leitura confortável, seções bem definidas e uma chamada para agendamento fácil de encontrar.",
-        visualKicker: "Escuta · Cuidado · Presença",
-        visualMessage: "Um espaço para você.",
+        caption: "Psicóloga clínica",
       },
       en: {
         category: "Landing page",
         status: "Live project",
-        short: "A welcoming digital presence for mental health care.",
+        short: "Online therapy for adults with mood disorders.",
         description:
-          "A professional landing page presenting Daniela Leal's work in Cognitive Behavioral Therapy and her in-person and online sessions.",
+          "A professional landing page presenting Daniela Leal's work in Cognitive Behavioral Therapy and her online sessions.",
         challenge:
           "Balance warmth, trust, and clarity throughout a sensitive journey for people seeking psychological support.",
         solution:
           "A responsive React experience with comfortable reading, well-defined sections, and an easy-to-find booking call to action.",
-        visualKicker: "Listening · Care · Presence",
-        visualMessage: "A space for you.",
+        caption: "Clinical psychologist",
+      },
+    },
+  },
+  {
+    id: "ac",
+    index: "03",
+    title: "AC Leal",
+    url: "https://ac-leal-catalogo.pages.dev/",
+    stack: ["HTML", "CSS", "JavaScript", "Cloudflare Pages"],
+    content: {
+      pt: {
+        category: "Catálogo digital",
+        status: "Projeto publicado",
+        short: "Rótulos e embalagens com filtros por linha de produto.",
+        description:
+          "Catálogo da AC Leal Representação Comercial para empresas que buscam rótulos, caixas, frascos e potes PET.",
+        challenge:
+          "Facilitar a escolha entre diferentes tipos de embalagem, mesmo para quem ainda não conhece as opções disponíveis.",
+        solution:
+          "Agrupei os produtos por linha, com fotos dos conjuntos, filtros por categoria e um caminho direto para solicitar um orçamento.",
+        caption: "Representação comercial",
+      },
+      en: {
+        category: "Digital catalog",
+        status: "Live project",
+        short: "Labels and packaging with filters by product line.",
+        description:
+          "AC Leal's product catalog for businesses looking for labels, boxes, PET bottles and jars.",
+        challenge:
+          "Help buyers compare packaging types, even if they are unfamiliar with the available options.",
+        solution:
+          "I grouped products into collections with photos, category filters and a direct way to request a quote.",
+        caption: "Sales representation",
+      },
+    },
+  },
+  {
+    id: "brownie",
+    index: "04",
+    title: "Brownieria Gabi Leal",
+    url: "https://brownieriagabileal.shop/",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+    content: {
+      pt: {
+        category: "Cardápio digital",
+        status: "Projeto publicado",
+        short: "Brownies artesanais com pedidos pelo WhatsApp.",
+        description:
+          "Cardápio da Brownieria Gabi Leal com fotos dos doces, opções de sabores e tamanhos e uma seleção especial para datas comemorativas.",
+        challenge:
+          "Deixar claro quanto custa cada combinação e reunir os detalhes da encomenda em um único pedido.",
+        solution:
+          "O cliente escolhe as opções de cada doce, confere as quantidades e o total no carrinho e envia o pedido pelo WhatsApp.",
+      },
+      en: {
+        category: "Digital menu",
+        status: "Live project",
+        short: "A handmade brownie menu with ordering via WhatsApp.",
+        description:
+          "A digital menu for Brownieria Gabi Leal featuring product photos, flavor and size options, and seasonal collections.",
+        challenge:
+          "Make pricing clear for each combination and bring the details of each order together.",
+        solution:
+          "Customers customize each item, review quantities and the total in their cart, then send their order via WhatsApp.",
       },
     },
   },
@@ -144,6 +202,11 @@ const translations = {
       challenge: "DESAFIO",
       solution: "SOLUÇÃO",
       close: "Fechar detalhes",
+      carousel: "Carrossel",
+      previous: "Projeto anterior",
+      next: "Próximo projeto",
+      pause: "Pausar rotação",
+      play: "Retomar rotação",
     },
     journey: {
       number: "02 / TRAJETÓRIA",
@@ -273,6 +336,11 @@ const translations = {
       challenge: "CHALLENGE",
       solution: "SOLUTION",
       close: "Close details",
+      carousel: "Carousel",
+      previous: "Previous project",
+      next: "Next project",
+      pause: "Pause rotation",
+      play: "Resume rotation",
     },
     journey: {
       number: "02 / JOURNEY",
@@ -583,26 +651,166 @@ function LanguageSwitcher({ language, visualLanguage, label, isChanging, onChang
   );
 }
 
-function ProjectVisual({ project, large = false }) {
+function ProjectVisual({ project }) {
   return (
-    <div className={`project-visual ${project.tone} ${large ? "large" : ""}`}>
-      <div className="visual-grid" />
+    <div className={`project-visual ${project.id}`} aria-hidden="true">
       {project.id === "epic" && (
-        <div className="epic-widget">
-          <span>{project.visualKicker}</span>
-          <strong>EPIC</strong>
-          <div className="print-strip" aria-hidden="true"><i /><i /><i /><i /></div>
-          <small>{project.visualMessage}</small>
+        <div className="cover-brand">
+          <Image src="/images/projects/epic-logo.png" width={398} height={67} alt="" />
+          <span>{project.caption}</span>
         </div>
       )}
       {project.id === "daniela" && (
-        <div className="calm-widget">
-          <span>{project.visualKicker}</span>
-          <div className="calm-orbit"><i /></div>
-          <strong>{project.visualMessage}</strong>
+        <>
+          <div className="cover-brand">
+            <strong>Daniela Leal</strong>
+            <span>{project.caption}</span>
+          </div>
+          <Image className="cover-portrait" src="/images/projects/daniela.webp" width={540} height={810} alt="" />
+        </>
+      )}
+      {project.id === "ac" && (
+        <div className="cover-brand">
+          <Image src="/images/projects/ac-logo.webp" width={530} height={265} alt="" />
+          <strong>AC LEAL</strong>
+          <span>{project.caption}</span>
         </div>
       )}
-      <span className="visual-index">{project.index}</span>
+      {project.id === "brownie" && (
+        <Image className="cover-seal" src="/images/projects/brownie-logo.webp" width={580} height={580} alt="" />
+      )}
+    </div>
+  );
+}
+
+function ProjectCard({ project, labels, onSelect }) {
+  return (
+    <article className="project-card">
+      <ProjectVisual project={project} />
+      <div className="project-info">
+        <div className="project-meta"><span>{project.category}</span><small>{project.status}</small></div>
+        <h3>{project.title}</h3>
+        <p>{project.short}</p>
+        <div className="project-actions">
+          <button
+            type="button"
+            onClick={() => onSelect(project.id)}
+            aria-label={`${labels.detailsLabel} ${project.title}`}
+          >
+            {labels.details} <ArrowIcon />
+          </button>
+          <a href={project.url} target="_blank" rel="noreferrer" aria-label={`${labels.visit} — ${project.title}`}>
+            {labels.visit} <ArrowIcon />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectCarousel({ items, labels, onSelect, modalOpen }) {
+  const viewport = useRef(null);
+  const touch = useRef(null);
+  const [first, setFirst] = useState(0);
+  const [direction, setDirection] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [single, setSingle] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const count = items.length;
+  const playing = !paused && !reduced;
+  const rotate = playing && visible && !touching && !hovered && !focused && !modalOpen && !direction;
+
+  useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      setSingle(narrow.matches);
+      setReduced(motion.matches);
+    };
+    sync();
+    narrow.addEventListener("change", sync);
+    motion.addEventListener("change", sync);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(viewport.current);
+    return () => {
+      observer.disconnect();
+      narrow.removeEventListener("change", sync);
+      motion.removeEventListener("change", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!rotate) return;
+    const timer = window.setTimeout(() => setDirection(1), 6000);
+    return () => window.clearTimeout(timer);
+  }, [rotate, first]);
+
+  function move(step) {
+    if (direction) return;
+    if (reduced) setFirst((first + step + count) % count);
+    else setDirection(step);
+  }
+
+  function finishSlide(event) {
+    if (event.target !== event.currentTarget) return;
+    setFirst((first + direction + count) % count);
+    setDirection(0);
+  }
+
+  function swipe(event) {
+    setTouching(false);
+    if (!touch.current) return;
+    const dx = event.changedTouches[0].clientX - touch.current.clientX;
+    const dy = event.changedTouches[0].clientY - touch.current.clientY;
+    touch.current = null;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) move(dx < 0 ? 1 : -1);
+  }
+
+  return (
+    <div className="project-carousel" role="region" aria-label={labels.title} aria-roledescription={labels.carousel}>
+      <div
+        className="carousel-window"
+        ref={viewport}
+        onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onTouchStart={(event) => { setTouching(true); touch.current = event.touches[0]; }}
+        onTouchEnd={swipe}
+        onTouchCancel={() => { setTouching(false); touch.current = null; }}
+      >
+        <div className="carousel-track" data-direction={direction} onAnimationEnd={finishSlide}>
+          {/* Keep a card on each side so either direction wraps without a jump. */}
+          {items.map((_, slot) => {
+            const project = items[(first + slot - 1 + count) % count];
+            const offscreen = slot === 0 || slot > (single ? 1 : 2);
+            return (
+              <div className="carousel-slide" key={project.id} inert={offscreen}>
+                <ProjectCard project={project} labels={labels} onSelect={onSelect} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="carousel-controls">
+        <div className="carousel-position" aria-live={playing ? "off" : "polite"} aria-atomic="true">
+          <span className="sr-only">{items[first].title}</span>
+          {items.map((item, index) => <i key={item.id} className={index === first ? "current" : ""} />)}
+        </div>
+        <button type="button" onClick={() => move(-1)} aria-label={labels.previous}><ArrowIcon /></button>
+        {!reduced && (
+          <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? labels.play : labels.pause}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {paused ? <path d="M7 4l12 8-12 8Z" /> : <path d="M8 5v14M16 5v14" />}
+            </svg>
+          </button>
+        )}
+        <button type="button" onClick={() => move(1)} aria-label={labels.next}><ArrowIcon /></button>
+      </div>
     </div>
   );
 }
@@ -779,7 +987,7 @@ export default function Home() {
           </div>
           <div className="status-pill"><i /> {t.hero.status}</div>
           <div className="hero-stats">
-            <div><strong>02</strong><span>{t.hero.projectsStat}</span></div>
+            <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>{t.hero.projectsStat}</span></div>
             <div><strong>02</strong><span>{t.hero.liveStat}</span></div>
           </div>
         </div>
@@ -795,30 +1003,12 @@ export default function Home() {
           <p>{t.projects.intro}</p>
         </div>
 
-        <div className="projects-grid">
-          {localizedProjects.map((project) => (
-            <article className="project-card" key={project.id}>
-              <ProjectVisual project={project} />
-              <div className="project-info">
-                <div className="project-meta"><span>{project.category}</span><small>{project.status}</small></div>
-                <h3>{project.title}</h3>
-                <p>{project.short}</p>
-                <div className="project-actions">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(project.id)}
-                    aria-label={`${t.projects.detailsLabel} ${project.title}`}
-                  >
-                    {t.projects.details} <ArrowIcon />
-                  </button>
-                  <a href={project.url} target="_blank" rel="noreferrer">
-                    {t.projects.visit} <ArrowIcon />
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectCarousel
+          items={localizedProjects}
+          labels={t.projects}
+          onSelect={setSelectedId}
+          modalOpen={Boolean(selected)}
+        />
       </section>
 
       <section className="journey-section" id="trajetoria" aria-labelledby="journey-title">
@@ -1037,7 +1227,7 @@ export default function Home() {
             >
               <CloseIcon />
             </button>
-            <ProjectVisual project={selected} large />
+            <ProjectVisual project={selected} />
             <div className="modal-content">
               <span className="section-number">{selected.index} / {selected.category.toUpperCase()}</span>
               <h2 id="modal-title">{selected.title}</h2>
