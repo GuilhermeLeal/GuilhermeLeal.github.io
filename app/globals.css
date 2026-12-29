@@ -246,13 +246,9 @@ main[data-language-phase="entering"] .language-transition-region {
   grid-auto-flow: column;
   grid-auto-columns: var(--step);
   width: calc(100% + 28px);
-  transform: translateX(calc(-1 * var(--step)));
+  transform: translate3d(calc((var(--first) - 1 - var(--position, 0)) * var(--step)), 0, 0);
 }
 .carousel-slide { display: flex; padding-right: 28px; min-width: 0; }
-.carousel-track[data-direction="1"] { animation: project-next 1.15s cubic-bezier(.45,0,.2,1) forwards; }
-.carousel-track[data-direction="-1"] { animation: project-previous 1.15s cubic-bezier(.45,0,.2,1) forwards; }
-@keyframes project-next { to { transform: translateX(calc(-2 * var(--step))); } }
-@keyframes project-previous { to { transform: translateX(0); } }
 .carousel-controls { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
 .carousel-position { display: flex; gap: 7px; align-items: center; margin-right: auto; }
 .carousel-position i { width: 16px; height: 4px; border-radius: 4px; background: var(--muted); opacity: .45; transition: width .4s, background .4s; }

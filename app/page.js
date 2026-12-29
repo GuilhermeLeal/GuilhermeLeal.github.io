@@ -136,6 +136,8 @@ const projects = [
   },
 ];
 
+const publishedSites = projects.filter((project) => project.url).length;
+
 const contactLinks = [
   {
     id: "github",
@@ -708,57 +710,92 @@ function ProjectCard({ project, labels, onSelect }) {
   );
 }
 
+const CARD_TRAVEL_MS = 24000;
+
 function ProjectCarousel({ items, labels, onSelect, modalOpen }) {
   const viewport = useRef(null);
+  const track = useRef(null);
   const touch = useRef(null);
+  const position = useRef(0);
   const [first, setFirst] = useState(0);
-  const [direction, setDirection] = useState(0);
+  const [target, setTarget] = useState(null);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [touching, setTouching] = useState(false);
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [single, setSingle] = useState(false);
   const [reduced, setReduced] = useState(false);
   const count = items.length;
+  const active = ((first % count) + count) % count;
   const playing = !paused && !reduced;
-  const rotate = playing && visible && !touching && !hovered && !focused && !modalOpen && !direction;
+  const autoplay = playing && visible && !touching && !hovered && !focused && !modalOpen;
+  const moving = autoplay || target !== null;
 
   useEffect(() => {
-    const narrow = window.matchMedia("(max-width: 900px)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setSingle(narrow.matches);
-      setReduced(motion.matches);
-    };
+    const sync = () => setReduced(motion.matches);
     sync();
-    narrow.addEventListener("change", sync);
     motion.addEventListener("change", sync);
+
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     observer.observe(viewport.current);
+    // Partially visible cards must still respond when the visitor pauses the track.
+    const slides = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.inert = entry.intersectionRatio < 0.001;
+    }, { root: viewport.current, threshold: 0.001 });
+    for (const slide of track.current.children) slides.observe(slide);
     return () => {
       observer.disconnect();
-      narrow.removeEventListener("change", sync);
+      slides.disconnect();
       motion.removeEventListener("change", sync);
     };
   }, []);
 
   useEffect(() => {
-    if (!rotate) return;
-    const timer = window.setTimeout(() => setDirection(1), 6000);
-    return () => window.clearTimeout(timer);
-  }, [rotate, first]);
+    if (!moving && !reduced) return;
+    let frame;
+    let previous = performance.now();
+    const start = previous;
+    const from = position.current;
+
+    function render(value) {
+      // Position is measured in cards. Only reorder the DOM at the midpoint,
+      // when both the departing and the recycled slot are outside the window.
+      const nearest = Math.round(value);
+      if (nearest !== Math.round(position.current)) setFirst(nearest);
+      position.current = value;
+      track.current.style.setProperty("--position", value);
+    }
+
+    if (reduced) {
+      render(target ?? Math.round(from));
+      if (target !== null) setTarget(null);
+      return;
+    }
+
+    function tick(now) {
+      if (target !== null) {
+        const t = Math.min(1, Math.max(0, (now - start) / 650));
+        render(from + (target - from) * t * t * (3 - 2 * t));
+        if (t === 1) {
+          setTarget(null);
+          return;
+        }
+      } else {
+        const elapsed = Math.max(0, Math.min(now - previous, 100));
+        render(position.current + elapsed / CARD_TRAVEL_MS);
+      }
+      previous = now;
+      frame = requestAnimationFrame(tick);
+    }
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [moving, target, reduced]);
 
   function move(step) {
-    if (direction) return;
-    if (reduced) setFirst((first + step + count) % count);
-    else setDirection(step);
-  }
-
-  function finishSlide(event) {
-    if (event.target !== event.currentTarget) return;
-    setFirst((first + direction + count) % count);
-    setDirection(0);
+    if (target !== null) return;
+    setTarget(Math.round(position.current) + step);
   }
 
   function swipe(event) {
@@ -771,25 +808,29 @@ function ProjectCarousel({ items, labels, onSelect, modalOpen }) {
   }
 
   return (
-    <div className="project-carousel" role="region" aria-label={labels.title} aria-roledescription={labels.carousel}>
+    <div
+      className="project-carousel"
+      role="region"
+      aria-label={labels.title}
+      aria-roledescription={labels.carousel}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       <div
         className="carousel-window"
         ref={viewport}
-        onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
         onBlur={() => setFocused(false)}
         onTouchStart={(event) => { setTouching(true); touch.current = event.touches[0]; }}
         onTouchEnd={swipe}
         onTouchCancel={() => { setTouching(false); touch.current = null; }}
       >
-        <div className="carousel-track" data-direction={direction} onAnimationEnd={finishSlide}>
+        <div className="carousel-track" ref={track} style={{ "--first": first }}>
           {/* Keep a card on each side so either direction wraps without a jump. */}
           {items.map((_, slot) => {
-            const project = items[(first + slot - 1 + count) % count];
-            const offscreen = slot === 0 || slot > (single ? 1 : 2);
+            const project = items[(active + slot - 1 + count) % count];
             return (
-              <div className="carousel-slide" key={project.id} inert={offscreen}>
+              <div className="carousel-slide" key={project.id}>
                 <ProjectCard project={project} labels={labels} onSelect={onSelect} />
               </div>
             );
@@ -798,8 +839,8 @@ function ProjectCarousel({ items, labels, onSelect, modalOpen }) {
       </div>
       <div className="carousel-controls">
         <div className="carousel-position" aria-live={playing ? "off" : "polite"} aria-atomic="true">
-          <span className="sr-only">{items[first].title}</span>
-          {items.map((item, index) => <i key={item.id} className={index === first ? "current" : ""} />)}
+          <span className="sr-only">{items[active].title}</span>
+          {items.map((item, index) => <i key={item.id} className={index === active ? "current" : ""} />)}
         </div>
         <button type="button" onClick={() => move(-1)} aria-label={labels.previous}><ArrowIcon /></button>
         {!reduced && (
@@ -988,7 +1029,7 @@ export default function Home() {
           <div className="status-pill"><i /> {t.hero.status}</div>
           <div className="hero-stats">
             <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>{t.hero.projectsStat}</span></div>
-            <div><strong>02</strong><span>{t.hero.liveStat}</span></div>
+            <div><strong>{String(publishedSites).padStart(2, "0")}</strong><span>{t.hero.liveStat}</span></div>
           </div>
         </div>
         <div className="scroll-note"><span>{t.hero.scroll}</span><i /></div>
