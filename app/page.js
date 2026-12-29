@@ -5,35 +5,33 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const projects = [
   {
-    id: "epic",
+    id: "brownie",
     index: "01",
-    title: "Epic Imp",
-    url: "https://www.epicimp.com/",
-    stack: ["React", "Responsive UI", "i18n", "Web"],
+    title: "Brownieria Gabi Leal",
+    url: "https://brownieriagabileal.shop/",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
     content: {
       pt: {
-        category: "Site institucional",
+        category: "Cardápio digital",
         status: "Projeto publicado",
-        short: "Importação e exportação para a indústria brasileira.",
+        short: "Brownies artesanais com pedidos pelo WhatsApp.",
         description:
-          "Site institucional criado para apresentar os serviços da Epic Imp e transformar o interesse dos visitantes em pedidos de orçamento.",
+          "Cardápio da Brownieria Gabi Leal com fotos dos doces, opções de sabores e tamanhos e uma seleção especial para datas comemorativas.",
         challenge:
-          "Organizar a variedade de serviços em uma experiência direta, responsiva e fácil de navegar.",
+          "Deixar claro quanto custa cada combinação e reunir os detalhes da encomenda em um único pedido.",
         solution:
-          "Interface moderna em React, com conteúdo em português e inglês, hierarquia visual objetiva e caminhos claros para contato.",
-        caption: "Importação & Exportação",
+          "O cliente escolhe as opções de cada doce, confere as quantidades e o total no carrinho e envia o pedido pelo WhatsApp.",
       },
       en: {
-        category: "Business website",
+        category: "Digital menu",
         status: "Live project",
-        short: "Import and export services for Brazilian industry.",
+        short: "A handmade brownie menu with ordering via WhatsApp.",
         description:
-          "A business website built to showcase Epic Imp's services and turn visitor interest into quote requests.",
+          "A digital menu for Brownieria Gabi Leal featuring product photos, flavor and size options, and seasonal collections.",
         challenge:
-          "Organize a broad range of services into a direct, responsive experience that is easy to navigate.",
+          "Make pricing clear for each combination and bring the details of each order together.",
         solution:
-          "A modern React interface with Portuguese and English content, clear visual hierarchy, and direct contact paths.",
-        caption: "Import & Export",
+          "Customers customize each item, review quantities and the total in their cart, then send their order via WhatsApp.",
       },
     },
   },
@@ -104,33 +102,35 @@ const projects = [
     },
   },
   {
-    id: "brownie",
+    id: "epic",
     index: "04",
-    title: "Brownieria Gabi Leal",
-    url: "https://brownieriagabileal.shop/",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+    title: "Epic Imp",
+    url: "https://www.epicimp.com/",
+    stack: ["React", "Responsive UI", "i18n", "Web"],
     content: {
       pt: {
-        category: "Cardápio digital",
+        category: "Site institucional",
         status: "Projeto publicado",
-        short: "Brownies artesanais com pedidos pelo WhatsApp.",
+        short: "Importação e exportação para a indústria brasileira.",
         description:
-          "Cardápio da Brownieria Gabi Leal com fotos dos doces, opções de sabores e tamanhos e uma seleção especial para datas comemorativas.",
+          "Site institucional criado para apresentar os serviços da Epic Imp e transformar o interesse dos visitantes em pedidos de orçamento.",
         challenge:
-          "Deixar claro quanto custa cada combinação e reunir os detalhes da encomenda em um único pedido.",
+          "Organizar a variedade de serviços em uma experiência direta, responsiva e fácil de navegar.",
         solution:
-          "O cliente escolhe as opções de cada doce, confere as quantidades e o total no carrinho e envia o pedido pelo WhatsApp.",
+          "Interface moderna em React, com conteúdo em português e inglês, hierarquia visual objetiva e caminhos claros para contato.",
+        caption: "Importação & Exportação",
       },
       en: {
-        category: "Digital menu",
+        category: "Business website",
         status: "Live project",
-        short: "A handmade brownie menu with ordering via WhatsApp.",
+        short: "Import and export services for Brazilian industry.",
         description:
-          "A digital menu for Brownieria Gabi Leal featuring product photos, flavor and size options, and seasonal collections.",
+          "A business website built to showcase Epic Imp's services and turn visitor interest into quote requests.",
         challenge:
-          "Make pricing clear for each combination and bring the details of each order together.",
+          "Organize a broad range of services into a direct, responsive experience that is easy to navigate.",
         solution:
-          "Customers customize each item, review quantities and the total in their cart, then send their order via WhatsApp.",
+          "A modern React interface with Portuguese and English content, clear visual hierarchy, and direct contact paths.",
+        caption: "Import & Export",
       },
     },
   },
