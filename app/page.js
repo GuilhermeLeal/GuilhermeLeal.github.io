@@ -138,37 +138,39 @@ const projects = [
 
 const otherProjects = [
   {
+    id: "simulator",
+    status: "privateSystem",
+    published: true,
+    stack: ["JavaScript", "HTML", "CSS", "localStorage"],
+    toolsLabel: "buildAndTests",
+    tools: ["Python", "Node.js", "Playwright"],
+    pt: {
+      title: "EPIC Simulador",
+      description:
+        "Criei um simulador para comparar propostas de até três fornecedores e estimar o custo de importação. A equipe pode ajustar o câmbio, o frete e os tributos, salvar cenários e gerar propostas em PDF.",
+    },
+    en: {
+      title: "EPIC Simulador",
+      description:
+        "I built a simulator to compare quotes from up to three suppliers and estimate import costs. The team can adjust exchange rates, freight and taxes, save scenarios and generate PDF proposals.",
+    },
+  },
+  {
     id: "imports",
     status: "privateSystem",
     published: true,
     stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "TypeScript", "React", "Vite", "Tailwind CSS", "openpyxl", "ReportLab", "pytest"],
-    infrastructure: ["AWS Lightsail", "Amazon S3", "CloudFormation", "Docker", "Docker Compose", "Nginx", "Cloudflare", "Bash"],
+    toolsLabel: "infrastructure",
+    tools: ["AWS Lightsail", "Amazon S3", "CloudFormation", "Docker", "Docker Compose", "Nginx", "Cloudflare", "Bash"],
     pt: {
-      title: "EPIC Importações",
+      title: "EPIC Import Control",
       description:
         "Substituí as planilhas de importação por um sistema que reúne pedidos, embarques e estoque. A equipe acompanha prazos, recebe alertas de atraso e simula o custo de cada operação.",
     },
     en: {
-      title: "EPIC Importações",
+      title: "EPIC Import Control",
       description:
         "I moved import tracking from spreadsheets into a system that brings together orders, shipments and inventory. The team can track deadlines, get delay alerts and estimate costs for each operation.",
-    },
-  },
-  {
-    id: "fiscal",
-    status: "privateSystem",
-    published: true,
-    stack: ["JavaScript", "Node.js", "HTML", "CSS", "Claude API", "Playwright"],
-    infrastructure: ["Amazon EC2", "Amazon S3", "AWS Backup", "CloudFormation", "IAM", "Linux", "systemd", "Nginx", "Let’s Encrypt"],
-    pt: {
-      title: "EPIC Fiscal",
-      description:
-        "Desenvolvi um sistema para reunir notas fiscais, despesas e dados de importação. A leitura de PDFs e fotos com IA agiliza o lançamento de documentos e a geração de relatórios mensais.",
-    },
-    en: {
-      title: "EPIC Fiscal",
-      description:
-        "I built a system to organize invoices, expenses and import records. AI extracts data from PDFs and photos to speed up data entry and monthly reporting.",
     },
   },
   {
@@ -176,7 +178,8 @@ const otherProjects = [
     status: "inDevelopment",
     published: false,
     stack: ["TypeScript", "React Native", "Expo", "Expo Router", "SQL", "ESLint"],
-    infrastructure: ["SQLite", "Supabase Auth", "PostgreSQL", "Supabase Storage", "Expo SecureStore"],
+    toolsLabel: "data",
+    tools: ["SQLite", "Supabase Auth", "PostgreSQL", "Supabase Storage", "Expo SecureStore"],
     pt: {
       title: "App de academia",
       description:
@@ -272,6 +275,7 @@ const translations = {
       inDevelopment: "(em desenvolvimento)",
       development: "Desenvolvimento",
       infrastructure: "Infraestrutura",
+      buildAndTests: "Build e testes",
       data: "Dados e sincronização",
     },
     journey: {
@@ -414,6 +418,7 @@ const translations = {
       inDevelopment: "(in development)",
       development: "Development",
       infrastructure: "Infrastructure",
+      buildAndTests: "Build and tests",
       data: "Data and sync",
     },
     journey: {
@@ -806,8 +811,11 @@ function OtherProjects({ language, labels }) {
                   {project.id === "imports" && (
                     <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4" />
                   )}
-                  {project.id === "fiscal" && (
-                    <path d="M5 2h10l4 4v16H5zM14 2v5h5M9 11h6m-6 4h6m-6 3h3" />
+                  {project.id === "simulator" && (
+                    <>
+                      <rect x="4" y="2" width="16" height="20" rx="2" />
+                      <path d="M8 6h8M8 11h.2m3.8 0h.2m3.8 0h.2M8 15h.2m3.8 0h.2M16 15v3.5M8 18.5h.2m3.8 0h.2" />
+                    </>
                   )}
                   {project.id === "fitness" && (
                     <path d="M6.5 6.5h-3v11h3zM20.5 6.5h-3v11h3zM6.5 12h11M1.5 9v6M22.5 9v6" />
@@ -820,8 +828,8 @@ function OtherProjects({ language, labels }) {
               <dl>
                 <dt>{labels.development}</dt>
                 <TechnologyList items={project.stack} />
-                <dt>{project.id === "fitness" ? labels.data : labels.infrastructure}</dt>
-                <TechnologyList items={project.infrastructure} />
+                <dt>{labels[project.toolsLabel]}</dt>
+                <TechnologyList items={project.tools} />
               </dl>
             </article>
           );
