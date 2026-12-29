@@ -346,6 +346,39 @@ main[data-language-phase="entering"] .language-transition-region {
 .project-actions svg { width: 17px; transition: transform .2s ease; }
 .project-actions button:hover svg, .project-actions a:hover svg { transform: translateX(4px); }
 
+.other-projects { margin-top: clamp(56px, 7vw, 92px); }
+.other-projects h2 {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 28px;
+  font: 600 clamp(30px, 3vw, 40px)/1.15 "Manrope", sans-serif;
+  letter-spacing: -.045em;
+}
+.other-projects h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.other-projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.other-project {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.other-project header { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 13px; }
+.other-project header svg { width: 28px; height: 28px; stroke-width: 1.55; color: var(--accent); }
+.other-project h3 { margin: 24px 0 12px; font: 600 26px/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+.other-project p { margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.other-project dl { margin: auto 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.other-project dt { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.other-project dd { margin: 7px 0 0; font-size: 14px; line-height: 1.65; }
+.other-project dd span { display: inline-block; margin-right: .28em; }
+.other-project dd + dt { margin-top: 16px; }
+@media (min-width: 901px) {
+  .other-project { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
+  .other-project dl { display: grid; grid-row: span 4; grid-template-rows: subgrid; margin: 0; }
+}
+
 .journey-section {
   position: relative;
   isolation: isolate;
@@ -781,6 +814,7 @@ main[data-language-phase="entering"] .language-transition-region {
   .hero h1 { font-size: clamp(52px, 10vw, 80px); }
   .hero-title-role { font-size: .58em; }
   .carousel-track { --step: 100%; }
+  .other-projects-grid { grid-template-columns: 1fr; }
   .section-heading { align-items: start; flex-direction: column; gap: 20px; }
   .journey-grid { grid-template-columns: 1fr; gap: 42px; }
   .journey-grid::after { display: none; }
